@@ -1,9 +1,12 @@
 // World Mythology Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "mythology-cards-pwa-v20261221-2";
+const CACHE_NAME = "mythology-cards-pwa-v20261221-4";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./motifs.html",
+  "./epics.html",
+  "./reference.html",
   "./manifest.json",
   "./icon.svg",
   "./styles.css",
@@ -18,6 +21,10 @@ const CORE_ASSETS = [
   "./data/myth_egy.js",
   "./data/myth_mes.js",
   "./data/myth_cards.js",
+  "./data/myth_motifs.js",
+  "./data/epic_scenes.js",
+  "./data/genealogy_graphs.js",
+  "./data/reference_db.js",
   "./data/visuals_overlay.js",
   "./data/lore_overlay.js"
 ];

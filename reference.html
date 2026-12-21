@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>神譜職能對照與原典年表速查箱｜World Mythology Mindmap Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3730A3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261221-4" />
+  <link rel="stylesheet" href="visuals.css?v=20261221-4" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-4" />
+  <style>
+    .ref-shell { max-width: 1220px; margin: 18px auto 52px; padding: 0 16px; }
+    .ref-panel { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .ref-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .ref-title { font-size: 1.35rem; font-weight: 900; color: var(--theme-primary); }
+    .ref-sub { font-size: 0.92rem; color: var(--text-sub); margin-top: 4px; }
+    .ref-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .ref-search { flex: 1; min-width: 220px; height: 36px; border-radius: 10px; border: 1px solid #CBD5E1; padding: 0 12px; font-size: 13.5px; background: var(--bg-card); color: var(--text-main); }
+    .ref-chip { padding: 5px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .ref-chip.active { background: var(--theme-primary); color: #fff; border-color: var(--theme-primary); }
+    .ref-table-wrap { overflow-x: auto; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 13.3px; }
+    .ref-table th, .ref-table td { border: 1px solid #E2E8F0; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
+    .ref-table th { background: #F1F5F9; color: #1E293B; font-weight: 800; white-space: nowrap; }
+    .ref-table tbody tr:hover { background: rgba(55, 48, 163, 0.04); }
+    .ref-role-pill { display: inline-block; font-weight: 800; color: var(--theme-primary); background: var(--theme-soft); border: 1px solid var(--theme-border); border-radius: 8px; padding: 3px 9px; font-size: 12.2px; white-space: nowrap; }
+    .ref-year-pill { display: inline-block; font-weight: 800; color: #9A3412; background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+    .ref-sys-pill { display: inline-block; font-weight: 800; font-size: 11.8px; padding: 2px 8px; border-radius: 999px; background: #EEF2FF; color: #3730A3; white-space: nowrap; }
+    .ref-kw-pill { display: inline-block; font-weight: 700; font-size: 12px; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px; padding: 2px 8px; }
+    .ref-jump-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--theme-primary); text-decoration: none; white-space: nowrap; }
+    .ref-jump-link:hover { text-decoration: underline; }
+    .ref-tab-pane { display: none; }
+    .ref-tab-pane.active { display: block; }
+    .dark-mode .ref-panel { background: #1E293B; border-color: #334155; }
+    .dark-mode .ref-table th { background: #0F172A; color: #F1F5F9; }
+    .dark-mode .ref-table th, .dark-mode .ref-table td { border-color: #334155; color: #E2E8F0; }
+    .dark-mode .ref-chip { background: #0F172A; color: #CBD5E1; border-color: #475569; }
+    .dark-mode .ref-search { background: #0F172A; color: #F1F5F9; border-color: #475569; }
+    .dark-mode .ref-year-pill { background: rgba(154, 52, 18, 0.25); color: #FDBA74; border-color: #9A3412; }
+    .dark-mode .ref-sys-pill { background: rgba(67, 56, 202, 0.28); color: #C7D2FE; }
+    .dark-mode .ref-kw-pill { background: rgba(4, 120, 87, 0.25); color: #6EE7B7; border-color: #047857; }
+    @media (max-width: 760px) {
+      .ref-shell { padding: 0 10px; margin-top: 12px; }
+      .ref-panel { padding: 16px 12px; border-radius: 14px; }
+      .ref-title { font-size: 1.15rem; }
+      .ref-table { font-size: 12.4px; min-width: 680px; }
+      .ref-table th, .ref-table td { padding: 8px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="神譜與速查工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="https://ghost7476.github.io/" title="返回心智圖學習基地首頁">🏠 首頁</a>
+          <a class="nav-link-btn" href="index.html">🗺️ 五大神話主軸</a>
+          <a class="nav-link-btn" href="motifs.html">✨ 跨文明母題</a>
+          <a class="nav-link-btn" href="epics.html">⚔️ 史詩現場</a>
+          <a class="nav-link-btn active-page" href="reference.html">📚 關係圖與速查</a>
+          <a class="nav-link-btn" href="https://ghost7476.github.io/bible-history-cards/" target="_blank" rel="noopener" title="延伸對照：聖經歷史與跨宗教背景心智圖">📜 聖經對照 ↗</a>
+        </div>
+        <div class="toolbar-actions"></div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="速查工具切換">
+        <span class="species-row-label">🧰 速查工具：</span>
+        <button class="level-tab active" data-ref-tab="genealogy" type="button">🌳 五大神話人物關係圖（5）</button>
+        <button class="level-tab" data-ref-tab="pantheon" type="button">⚡ 神祇職能大表</button>
+        <button class="level-tab" data-ref-tab="cosmos" type="button">🌌 宇宙觀與冥界比較</button>
+        <button class="level-tab" data-ref-tab="sources" type="button">📜 經典原典年表</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="ref-shell">
+    <!-- Tab 0: 5 Visual SVG Genealogy & Relationship Graphs -->
+    <section class="ref-panel ref-tab-pane active" data-ref-pane="genealogy">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">🌳 五大神話體系：視覺化人物關係與神譜圖（防臉盲專區）</div>
+          <div class="ref-sub">用色塊分層＋三色關係箭頭（藍實線＝生出血緣、綠虛線＝夫妻／結拜／師徒、紅虛線＝宿敵／弒父／對決），一眼看懂誰是誰、誰生了誰！</div>
+        </div>
+      </div>
+      <div class="ref-filter-bar" id="genealogyFilters">
+        <button class="ref-chip active" data-gsys="ALL" type="button">全部五大神話（5 張）</button>
+        <button class="ref-chip" data-gsys="GRK" type="button">🏛️ 希臘與羅馬</button>
+        <button class="ref-chip" data-gsys="NOR" type="button">❄️ 北歐神話</button>
+        <button class="ref-chip" data-gsys="CEL" type="button">🍀 凱爾特神話</button>
+        <button class="ref-chip" data-gsys="EGY" type="button">🏺 古埃及九柱神</button>
+        <button class="ref-chip" data-gsys="MES" type="button">🧱 美索不達米亞</button>
+      </div>
+      <div id="genealogyStage" style="display:grid;gap:20px;"></div>
+    </section>
+
+    <!-- Tab 1: Cross-Mythology Pantheon Matrix -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="pantheon">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">⚡ 五大神話體系：神祇職能跨文明對照大表</div>
+          <div class="ref-sub">橫向比對希臘、羅馬、北歐、凱爾特、古埃及與美索不達米亞的 12 大核心神格，支援一鍵篩選與即時搜尋。</div>
+        </div>
+      </div>
+      <div class="ref-filter-bar">
+        <input id="pantheonSearch" class="ref-search" type="search" placeholder="輸入神名或職能（如：宙斯、索爾、盧格、托特、伊絲塔、冥界、海怪）..." />
+        <button class="ref-chip active" data-pcat="ALL" type="button">全部職能</button>
+        <button class="ref-chip" data-pcat="sky" type="button">⚡ 天空雷霆</button>
+        <button class="ref-chip" data-pcat="sun" type="button">☀️ 太陽光明</button>
+        <button class="ref-chip" data-pcat="war" type="button">⚔️ 戰爭</button>
+        <button class="ref-chip" data-pcat="love" type="button">💘 愛與美</button>
+        <button class="ref-chip" data-pcat="wisdom" type="button">🦉 智慧工藝</button>
+        <button class="ref-chip" data-pcat="death" type="button">💀 冥界死亡</button>
+        <button class="ref-chip" data-pcat="trickster" type="button">🎭 詭計混亂</button>
+        <button class="ref-chip" data-pcat="dragon" type="button">🐉 巨龍海怪</button>
+      </div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>職能角色</th>
+              <th>🏛️ 希臘</th>
+              <th>🦅 羅馬</th>
+              <th>❄️ 北歐</th>
+              <th>🍀 凱爾特</th>
+              <th>🏺 古埃及</th>
+              <th>🧱 美索不達米亞</th>
+              <th>圖卡</th>
+            </tr>
+          </thead>
+          <tbody id="pantheonBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Worldview & Afterlife Matrix -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="cosmos">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">🌌 五大神話 × 亞伯拉罕傳統：宇宙結構與生死觀總比較</div>
+          <div class="ref-sub">從創世方式、世界模型、神格氣質、死後世界到末世觀，一張表徹底打通六大文化底層邏輯。</div>
+        </div>
+      </div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>文化體系</th>
+              <th>創世模式</th>
+              <th>宇宙結構模型</th>
+              <th>神祇性質</th>
+              <th>死後世界與審判</th>
+              <th>末世觀</th>
+              <th>核心關鍵詞</th>
+              <th>直達</th>
+            </tr>
+          </thead>
+          <tbody id="cosmosBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Primary Sources Chronology -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="sources">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">📜 經典神話原典文獻與成書年代時間軸（BC 2400 ～ AD 1270）</div>
+          <div class="ref-sub">橫跨三千七百年的神話文獻演進：一眼看清誰最早刻在泥板紙草上、誰在中世紀才被抄錄保存。</div>
+        </div>
+      </div>
+      <div class="ref-filter-bar" id="sourceFilters">
+        <button class="ref-chip active" data-ssys="ALL" type="button">全部體系（14）</button>
+        <button class="ref-chip" data-ssys="MES" type="button">🧱 兩河／亞伯拉罕</button>
+        <button class="ref-chip" data-ssys="EGY" type="button">🏺 古埃及</button>
+        <button class="ref-chip" data-ssys="GRK" type="button">🏛️ 希臘羅馬</button>
+        <button class="ref-chip" data-ssys="CEL" type="button">🍀 凱爾特</button>
+        <button class="ref-chip" data-ssys="NOR" type="button">❄️ 北歐</button>
+      </div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>成書／流傳年代</th>
+              <th>神話體系</th>
+              <th>經典原典名稱</th>
+              <th>核心記載與歷史地位</th>
+              <th>直達圖卡</th>
+            </tr>
+          </thead>
+          <tbody id="sourcesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/reference_db.js?v=20261221-4"></script>
+  <script src="data/genealogy_graphs.js?v=20261221-4"></script>
+  <script src="visuals.js?v=20261221-4"></script>
+  <script src="site_ux.js?v=20261221-4"></script>
+  <script>
+    (() => {
+      const db = window.MYTH_REFERENCE_DB || {};
+      const graphs = window.MYTH_GENEALOGY_GRAPHS || {};
+      const vc = window.VisualComponents;
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      // Tab switcher
+      const tabBtns = document.querySelectorAll("[data-ref-tab]");
+      const tabPanes = document.querySelectorAll("[data-ref-pane]");
+      function openRefTab(id) {
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.refTab === id));
+        tabPanes.forEach((p) => p.classList.toggle("active", p.dataset.refPane === id));
+        if (window.location.hash !== `#${id}`) {
+          history.replaceState(null, "", `#${id}`);
+        }
+      }
+      tabBtns.forEach((btn) => btn.addEventListener("click", () => openRefTab(btn.dataset.refTab)));
+      const initialHash = window.location.hash.replace(/^#/, "");
+      if (["genealogy", "pantheon", "cosmos", "sources"].includes(initialHash)) openRefTab(initialHash);
+
+      // 0. 5 Visual SVG Genealogy Graphs
+      const genealogyStage = document.getElementById("genealogyStage");
+      const graphOrder = ["GRK", "NOR", "CEL", "EGY", "MES"];
+      let gSys = "ALL";
+      function renderGenealogy() {
+        const list = graphOrder
+          .filter((k) => (gSys === "ALL" || k === gSys) && graphs[k])
+          .map((k) => graphs[k]);
+        genealogyStage.innerHTML = list
+          .map((g) => (vc && vc.renderMythGraph ? vc.renderMythGraph(g) : ""))
+          .join("");
+      }
+      document.querySelectorAll("[data-gsys]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          gSys = btn.dataset.gsys;
+          document.querySelectorAll("[data-gsys]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderGenealogy();
+        });
+      });
+      renderGenealogy();
+
+      // 1. Pantheon Matrix
+      const pantheonBody = document.getElementById("pantheonBody");
+      const pantheonSearch = document.getElementById("pantheonSearch");
+      let pCat = "ALL";
+      let pQuery = "";
+      function renderPantheon() {
+        const rows = (db.pantheonMatrix || []).filter((r) => {
+          if (pCat !== "ALL" && r.cat !== pCat) return false;
+          if (!pQuery) return true;
+          return `${r.role} ${r.greek} ${r.roman} ${r.norse} ${r.celtic} ${r.egypt} ${r.meso}`.toLowerCase().includes(pQuery);
+        });
+        pantheonBody.innerHTML = rows.length
+          ? rows
+              .map(
+                (r) => `
+              <tr>
+                <td><span class="ref-role-pill">${esc(r.role)}</span></td>
+                <td>${esc(r.greek)}</td>
+                <td>${esc(r.roman)}</td>
+                <td>${esc(r.norse)}</td>
+                <td>${esc(r.celtic)}</td>
+                <td>${esc(r.egypt)}</td>
+                <td>${esc(r.meso)}</td>
+                <td><a class="ref-jump-link" href="${esc(r.link)}">→ 看圖卡</a></td>
+              </tr>
+            `
+              )
+              .join("")
+          : `<tr><td colspan="8" style="text-align:center;color:var(--text-sub);padding:24px;">找不到符合條件的神祇對照，請清除關鍵字或切換「全部職能」。</td></tr>`;
+      }
+      document.querySelectorAll("[data-pcat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pCat = btn.dataset.pcat;
+          document.querySelectorAll("[data-pcat]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderPantheon();
+        });
+      });
+      pantheonSearch.addEventListener("input", () => {
+        pQuery = pantheonSearch.value.trim().toLowerCase();
+        renderPantheon();
+      });
+      renderPantheon();
+
+      // 2. Cosmos Compare
+      const cosmosBody = document.getElementById("cosmosBody");
+      cosmosBody.innerHTML = (db.cosmosCompare || [])
+        .map(
+          (c) => `
+          <tr>
+            <td><span class="ref-role-pill">${esc(c.system)}</span></td>
+            <td>${esc(c.creation)}</td>
+            <td>${esc(c.worldModel)}</td>
+            <td>${esc(c.deityNature)}</td>
+            <td>${esc(c.afterlife)}</td>
+            <td>${esc(c.eschatology)}</td>
+            <td><span class="ref-kw-pill">${esc(c.keyword)}</span></td>
+            <td><a class="ref-jump-link" href="${esc(c.link)}">→ 看主卡</a></td>
+          </tr>
+        `
+        )
+        .join("");
+
+      // 3. Primary Sources Timeline
+      const sourcesBody = document.getElementById("sourcesBody");
+      let sSys = "ALL";
+      function renderSources() {
+        const rows = (db.sourcesTimeline || []).filter((s) => sSys === "ALL" || s.sys === sSys);
+        sourcesBody.innerHTML = rows
+          .map(
+            (s) => `
+            <tr>
+              <td><span class="ref-year-pill">${esc(s.era)}</span></td>
+              <td><span class="ref-sys-pill">${esc(s.sysLabel)}</span></td>
+              <td><strong>${esc(s.work)}</strong></td>
+              <td>${esc(s.desc)}</td>
+              <td><a class="ref-jump-link" href="${esc(s.link)}">→ 看圖卡</a></td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+      document.querySelectorAll("[data-ssys]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sSys = btn.dataset.ssys;
+          document.querySelectorAll("[data-ssys]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderSources();
+        });
+      });
+      renderSources();
+    })();
+  </script>
+</body>
+</html>

@@ -1639,6 +1639,135 @@
     `;
   }
 
+  function renderMythGraph(data) {
+    if (!data || !data.nodes) return "";
+    const W = 880;
+    const H = data.height || 510;
+    const arrowChildId = nextUid("mg_child");
+    const arrowConflictId = nextUid("mg_conf");
+
+    const nodeMap = {};
+    data.nodes.forEach((n) => {
+      nodeMap[n.id] = n;
+    });
+
+    const tiersSvg = (data.tiers || [])
+      .map(
+        (t, idx) => `
+        <g>
+          <rect x="8" y="${t.y}" width="${W - 16}" height="${t.h}" rx="12" class="mgraph-tier-bg ${idx % 2 === 1 ? "alt" : ""}" />
+          <text x="20" y="${t.y + 20}" font-size="11" font-weight="900" class="mgraph-tier-lbl">${escapeHtml(t.label)}</text>
+        </g>
+      `
+      )
+      .join("");
+
+    const edgesSvg = (data.edges || [])
+      .map((e) => {
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        if (!a || !b) return "";
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        const padA = Math.min(Math.abs((a.w / 2) / (ux || 0.001)), Math.abs((a.h / 2) / (uy || 0.001))) + 2;
+        const padB = Math.min(Math.abs((b.w / 2) / (ux || 0.001)), Math.abs((b.h / 2) / (uy || 0.001))) + 5;
+
+        const x1 = a.x + ux * padA;
+        const y1 = a.y + uy * padA;
+        const x2 = b.x - ux * padB;
+        const y2 = b.y - uy * padB;
+
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const curveOffset = e.kind === "conflict" ? -24 : 0;
+        const cx = mx - uy * curveOffset;
+        const cy = my + ux * curveOffset;
+
+        let stroke = "#2563EB";
+        let dash = "";
+        let marker = `marker-end="url(#${arrowChildId})"`;
+        if (e.kind === "spouse") {
+          stroke = "#059669";
+          dash = 'stroke-dasharray="5 4"';
+          marker = "";
+        } else if (e.kind === "conflict") {
+          stroke = "#DC2626";
+          dash = 'stroke-dasharray="6 3"';
+          marker = `marker-end="url(#${arrowConflictId})"`;
+        }
+
+        const pathD =
+          curveOffset !== 0
+            ? `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`
+            : `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+
+        const lblX = curveOffset !== 0 ? (x1 + 2 * cx + x2) / 4 : mx;
+        const lblY = (curveOffset !== 0 ? (y1 + 2 * cy + y2) / 4 : my) - 4;
+        const labelSvg = e.label
+          ? `<g>
+               <rect x="${(lblX - e.label.length * 5.2 - 5).toFixed(1)}" y="${(lblY - 10).toFixed(1)}" width="${(e.label.length * 10.4 + 10).toFixed(1)}" height="15" rx="4" class="mgraph-edge-pill" />
+               <text x="${lblX.toFixed(1)}" y="${(lblY + 1).toFixed(1)}" text-anchor="middle" font-size="9.8" font-weight="800" fill="${stroke}">${escapeHtml(e.label)}</text>
+             </g>`
+          : "";
+
+        return `
+          <g>
+            <path d="${pathD}" fill="none" stroke="${stroke}" stroke-width="${e.kind === "conflict" ? 2.1 : 1.9}" ${dash} ${marker} opacity="0.88" />
+            ${labelSvg}
+          </g>
+        `;
+      })
+      .join("");
+
+    const nodesSvg = data.nodes
+      .map((n) => {
+        const rx = (n.x - n.w / 2).toFixed(1);
+        const ry = (n.y - n.h / 2).toFixed(1);
+        const hasSub = Boolean(n.sub);
+        return `
+          <g class="mgraph-node">
+            <rect x="${rx}" y="${ry}" width="${n.w}" height="${n.h}" rx="10" fill="${escapeHtml(n.fill || "#FFFFFF")}" stroke="${escapeHtml(n.stroke || "#64748B")}" stroke-width="${n.bold ? 2.4 : 1.6}" />
+            <text x="${n.x}" y="${hasSub ? n.y - 4 : n.y + 4}" text-anchor="middle" font-size="${n.bold ? 12.2 : 11.6}" font-weight="900" fill="#0F172A">${escapeHtml(n.name)}</text>
+            ${hasSub ? `<text x="${n.x}" y="${n.y + 13}" text-anchor="middle" font-size="9.8" font-weight="600" fill="#475569">${escapeHtml(n.sub)}</text>` : ""}
+          </g>
+        `;
+      })
+      .join("");
+
+    return `
+      <section class="visual-panel-card mgraph-card">
+        <div class="visual-panel-title">${escapeHtml(data.icon || "🌳")} ${escapeHtml(data.title)}</div>
+        <p class="visual-panel-sub">${escapeHtml(data.subtitle || "")}</p>
+        <div class="mgraph-legend">
+          <span class="mgraph-leg-item"><span class="mgraph-leg-line child"></span> 血緣／生出（父子母女）</span>
+          <span class="mgraph-leg-item"><span class="mgraph-leg-line spouse"></span> 配偶／結拜／師徒盟友</span>
+          <span class="mgraph-leg-item"><span class="mgraph-leg-line conflict"></span> 宿敵／弒父／篡位對決</span>
+        </div>
+        <div class="mgraph-svg-wrap">
+          <svg viewBox="0 0 ${W} ${H}" class="mgraph-svg" role="img" aria-label="${escapeHtml(data.title)}">
+            <defs>
+              <marker id="${arrowChildId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+              </marker>
+              <marker id="${arrowConflictId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+              </marker>
+            </defs>
+            ${tiersSvg}
+            ${edgesSvg}
+            ${nodesSvg}
+          </svg>
+        </div>
+        ${data.tip ? `<div class="matrix-note-bar">💡 <strong>防臉盲速記口訣：</strong>${escapeHtml(data.tip)}</div>` : ""}
+      </section>
+    `;
+  }
+
   function renderTabPanel(tab, helpers) {
     if (!tab) return "";
     if (tab.type === "matrix") return renderMatrix(tab.data, helpers);
@@ -1651,6 +1780,7 @@
     if (tab.type === "theology") return renderTheologyPanel(tab.data);
     if (tab.type === "religion") return renderReligionPanel(tab.data);
     if (tab.type === "lore") return renderLorePanel(tab.data);
+    if (tab.type === "mythgraph") return renderMythGraph(tab.data);
     if (tab.type === "biblemap") return renderBibleMap(tab.data);
     if (tab.type === "familytree") return renderFamilyTree(tab.data);
     return "";
@@ -1669,6 +1799,7 @@
     renderTheologyPanel,
     renderReligionPanel,
     renderLorePanel,
+    renderMythGraph,
     renderBibleMap,
     renderFamilyTree,
     renderAcupointMap,

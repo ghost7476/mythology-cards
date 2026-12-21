@@ -591,5 +591,101 @@ window.MYTH_VISUALS = {
         { text: "現代奇幻與 ACG", role: "融合三層成經典天使惡魔譜系", kind: "accent" }
       ]
     }
+  },
+
+  // ===== Motif Cards SVG Visual Overlays (MOT-01 ~ MOT-15) =====
+  "MOT-01": {
+    slots: {
+      label: "五大文明「創世模式」三大分類公式",
+      hint: "暴力分屍 vs 自然演化 vs 話語創造，一秒歸類全球創世神話",
+      blocks: [
+        { text: "暴力分屍造世", role: "巴比倫提亞馬特・北歐尤彌爾", kind: "danger" },
+        { text: "自然湧現演化", role: "希臘卡俄斯・埃及原水努恩", kind: "sub" },
+        { text: "話語和平創造", role: "亞伯拉罕創世記・孟菲斯普塔", kind: "ok" }
+      ]
+    }
+  },
+
+  "MOT-05": {
+    tabs: [
+      {
+        id: "matrix",
+        icon: "⚡",
+        label: "五大文明雷霆／天空主神矩陣",
+        badge: "跨文明對照",
+        type: "matrix",
+        data: {
+          title: "跨文明雷霆與天空神格對照表",
+          subtitle: "氣候與地理決定誰坐上神王寶座：多雨區尊雷神，沙漠區尊太陽神。",
+          headers: ["神話體系", "代表神祇", "神器／象徵", "神界地位", "文化特色"],
+          rows: [
+            { group: "希臘・羅馬", groupType: "g1", ending: "宙斯 / 朱庇特", rule: "雷霆閃電・老鷹", after: "[[最高神王兼雷神]]", zh: "掌天空、誓約與城邦／帝國法制" },
+            { group: "北歐", groupType: "g2", ending: "索爾（Thor）", rule: "雷神之錘 Mjölnir", after: "[[第一戰將（神王是奧丁）]]", zh: "最受平民農夫愛戴，專斬霜巨人" },
+            { group: "迦南", groupType: "g3", ending: "巴力（Baal）", rule: "閃電戰棍・駕雲", after: "[[農耕雨神（在父神伊勒下）]]", zh: "旱季死於莫特、雨季復活帶來豐收" },
+            { group: "兩河流域", groupType: "g1", ending: "恩利爾 → 馬爾杜克", rule: "暴風・命運泥板", after: "[[眾神議會最高主宰]]", zh: "風暴既毀城邦亦立帝國王權" },
+            { group: "古埃及", groupType: "ex", isException: true, ending: "賽特（風暴）vs 拉（太陽）", rule: "太陽船・長矛", after: "[[少雨故太陽神拉為最高王]]", zh: "風暴神賽特反而帶有沙漠混亂色彩" }
+          ],
+          exceptionNote: "印歐語系古詞根 *Dyēus（光明之父）同時演化出希臘 Zeus、羅馬 Jupiter 與北歐 Tyr！"
+        }
+      }
+    ]
+  },
+
+  "MOT-09": {
+    tabs: [
+      {
+        id: "matrix",
+        icon: "💀",
+        label: "五大冥界與異界全景矩陣",
+        badge: "全景對照",
+        type: "matrix",
+        data: {
+          title: "死後世界五種截然不同的風景：從兩河吃土到凱爾特仙境",
+          subtitle: "打破單一『天堂 vs 地獄』刻板印象，看懂古人對死亡的多元想像。",
+          headers: ["神話體系", "冥界／異界名", "統治者", "決定去處標準", "死後風景"],
+          rows: [
+            { group: "美索不達米亞", groupType: "g1", ending: "埃爾卡拉（不歸之地）", rule: "艾蕾什基伽勒", after: "[[無差別（不分善惡貴賤）]]", zh: "長出鳥羽、在黑暗洞穴中吃塵土喝泥水" },
+            { group: "古埃及", groupType: "g2", ending: "杜阿特 → 蘆葦原", rule: "歐西里斯", after: "[[瑪特之羽秤心道德審判]]", zh: "過關享永恆豐收農莊；失敗遭阿米特吞噬抹除" },
+            { group: "希臘・羅馬", groupType: "g3", ending: "黑帝斯冥界（三層）", rule: "黑帝斯・泊瑟芬", after: "[[冥界三王裁決功過]]", zh: "極樂淨土／水仙平原（多數人）／塔耳塔洛斯" },
+            { group: "北歐", groupType: "g2", ending: "英靈殿 vs 海爾海姆", rule: "奧丁・芙蕾雅・海拉", after: "[[死亡方式（戰死 vs 老病）]]", zh: "戰死備戰末日；老病歸幽暗平靜的海拉冥界" },
+            { group: "凱爾特", groupType: "ex", isException: true, ending: "常青島 / 阿瓦隆", rule: "海神瑪納南・精靈王", after: "[[無地獄懲罰・伴隨輪迴]]", zh: "青春永駐、歌舞美酒的平行奇幻仙境" }
+          ],
+          exceptionNote: "唯有古埃及率先把『個人道德誠信』與『永生資格』直接掛鉤，比希臘與後世早了上千年！"
+        }
+      }
+    ]
+  },
+
+  "MOT-13": {
+    slots: {
+      label: "神話神兵的三大來源原型",
+      hint: "奇幻遊戲傳說武器的設計基因，幾乎都逃不出這三類",
+      blocks: [
+        { text: "地底怪匠鍛造", role: "獨眼巨人雷霆・矮人雷神錘", kind: "core" },
+        { text: "異界／湖水賜予", role: "達努四至寶・湖中王者之劍", kind: "ok" },
+        { text: "致命詛咒附身", role: "安德瓦利魔戒・死棘海獸槍", kind: "danger" }
+      ]
+    }
+  },
+
+  "MOT-15": {
+    tabs: [
+      {
+        id: "arrows",
+        icon: "🐉",
+        label: "Chaoskampf 屠龍建秩序流向",
+        badge: "原型箭頭",
+        type: "arrows",
+        data: {
+          title: "泛歐亞共通母題：風暴／光明神斬殺深淵巨怪（Chaoskampf）",
+          subtitle: "對照三大代表決戰，看懂西方『屠龍』為何總是英雄與秩序的最高象徵。",
+          cards: [
+            { badge: "古代近東", title: "巴比倫：馬爾杜克斬提亞馬特", color: "#9A3412", pattern: "point", fromLabel: "馬爾杜克", fromSub: "暴風神箭", arrowText: "劈屍創世", toLabel: "提亞馬特", jp: "斬殺鹹海母神建立宇宙秩序，此原型亦流向[[迦南巴力斬雅姆與舊約破利維坦]]。", zh: "象徵文明城邦戰勝無常洪荒深淵。" },
+            { badge: "古典希臘", title: "希臘：宙斯雷霆鎮壓堤豐", color: "#1D4ED8", pattern: "point", fromLabel: "宙斯", fromSub: "雷霆閃電", arrowText: "鎮壓火山底", toLabel: "百頭怪堤豐", jp: "宙斯戰勝蓋亞最後王牌[[堤豐]]，才真正穩固奧林帕斯永恆統治。", zh: "埃特納火山噴發被視為堤豐在底下的怒吼。" },
+            { badge: "悲壯北歐", title: "北歐：索爾死戰耶夢加得", color: "#4338CA", pattern: "give", dir: "right", highlight: "right", leftActor: "雷神索爾", leftRole: "雷神之錘", rightActor: "耶夢加得", rightRole: "塵世巨蟒", arrowText: "同歸於盡", arrowSub: "九步毒發", caption: "五大神話中最悲壯的屠龍結局", jp: "索爾擊碎巨蟒頭顱卻也因劇毒陣亡，展現[[明知必死仍捍衛世界]]的維京精神。", zh: "屠龍不必毫髮無傷，勇於迎戰本身就是最高榮耀。" }
+          ]
+        }
+      }
+    ]
   }
 };

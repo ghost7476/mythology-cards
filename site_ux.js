@@ -249,11 +249,49 @@
     NOR: "❄️ 北歐",
     CEL: "🍀 凱爾特",
     EGY: "🏺 古埃及",
-    MES: "🧱 美索不達米亞"
+    MES: "🧱 美索不達米亞",
+    COS: "🔥 創世滅世母題",
+    GOD: "⚡ 跨文明神格",
+    UND: "💀 冥界靈魂母題",
+    REL: "⚔️ 神器神獸禁忌"
   };
 
-  function ensureAllDataLoaded() {
+  function loadScriptOnce(src) {
+    return new Promise((resolve) => {
+      if (document.querySelector(`script[src^="${src}"]`)) {
+        resolve();
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = `${src}?v=20261221-3`;
+      s.onload = resolve;
+      s.onerror = resolve;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensureAllDataLoaded() {
     if (indexBuilt) return;
+    if (!window.MYTH_CARDS) {
+      await Promise.all([
+        loadScriptOnce("data/myth_grk.js"),
+        loadScriptOnce("data/myth_nor.js"),
+        loadScriptOnce("data/myth_cel.js"),
+        loadScriptOnce("data/myth_egy.js"),
+        loadScriptOnce("data/myth_mes.js")
+      ]);
+      await loadScriptOnce("data/myth_cards.js");
+    }
+    if (!window.MYTH_MOTIF_CARDS) {
+      await loadScriptOnce("data/myth_motifs.js");
+    }
+    if (!window.MYTH_EPIC_SCENES) {
+      await loadScriptOnce("data/epic_scenes.js");
+    }
+    if (!window.MYTH_LORE) {
+      await loadScriptOnce("data/lore_overlay.js");
+    }
+
     searchItems = [];
     (window.MYTH_CARDS || []).forEach((c) => {
       const lore = window.MYTH_LORE ? window.MYTH_LORE[c.id] : null;
@@ -270,7 +308,27 @@
         title: c.title,
         sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
         url: `index.html#${c.level}/${c.id}`,
-        haystack: `${c.id} ${c.level} ${c.eraRange || ""} ${c.title} ${c.core} ${c.memory || ""} ${loreText}`.toLowerCase()
+        haystack: `${c.id} ${c.level} ${c.eraRange || ""} ${c.title} ${c.core} ${c.memory || ""} ${(c.keywords || []).join(" ")} ${loreText}`.toLowerCase()
+      });
+    });
+    (window.MYTH_MOTIF_CARDS || []).forEach((c) => {
+      searchItems.push({
+        type: "MOTIFS",
+        badge: `${SYSTEM_BADGES[c.level] || "✨ 母題"} · ${c.id}`,
+        title: c.title,
+        sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
+        url: `motifs.html#${c.level}/${c.id}`,
+        haystack: `${c.id} ${c.level} ${c.eraRange || ""} ${c.title} ${c.core} ${c.memory || ""} ${(c.keywords || []).join(" ")}`.toLowerCase()
+      });
+    });
+    (window.MYTH_EPIC_SCENES || []).forEach((s) => {
+      searchItems.push({
+        type: "EPICS",
+        badge: `⚔️ 史詩現場 · ${s.id}`,
+        title: s.title,
+        sub: s.summary || "",
+        url: `epics.html#${s.id}`,
+        haystack: `${s.id} ${s.system} ${s.sysLabel} ${s.era || ""} ${s.title} ${s.summary || ""}`.toLowerCase()
       });
     });
     indexBuilt = true;
@@ -287,7 +345,7 @@
     backdropEl.innerHTML = `
       <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="全站神話搜尋">
         <div class="cmdk-head">
-          <input id="cmdkInput" class="cmdk-input" type="search" placeholder="搜尋神話體系、神祇、英雄、詞源或流行文化（如：宙斯、諸神黃昏、蓋亞斯、瑪特、提亞馬特）..." />
+          <input id="cmdkInput" class="cmdk-input" type="search" placeholder="搜尋五大神話、跨文明母題、神祇、詞源或流行文化（如：宙斯、大洪水、蓋亞斯、詭計之神、屠龍）..." />
           <button id="cmdkClose" class="cmdk-close" type="button">Esc</button>
         </div>
         <div class="cmdk-filters">
@@ -297,6 +355,8 @@
           <button class="cmdk-filter" data-filter="CEL" type="button">🍀 凱爾特</button>
           <button class="cmdk-filter" data-filter="EGY" type="button">🏺 古埃及</button>
           <button class="cmdk-filter" data-filter="MES" type="button">🧱 美索不達米亞</button>
+          <button class="cmdk-filter" data-filter="MOTIFS" type="button">✨ 跨文明母題</button>
+          <button class="cmdk-filter" data-filter="EPICS" type="button">⚔️ 史詩現場</button>
         </div>
         <div id="cmdkList" class="cmdk-list"></div>
       </div>
@@ -374,14 +434,15 @@
       .join("");
   }
 
-  function openCmdk() {
+  async function openCmdk() {
     ensureModal();
     backdropEl.classList.add("open");
     inputEl.value = "";
     activeIdx = 0;
-    ensureAllDataLoaded();
-    renderResults();
+    listEl.innerHTML = `<div class="cmdk-empty">載入全站神話索引中...</div>`;
     inputEl.focus();
+    await ensureAllDataLoaded();
+    renderResults();
   }
 
   function closeCmdk() {

@@ -1,16 +1,26 @@
 (() => {
   const mode = window.APP_MODE || "myth";
-  const cards = window.MYTH_CARDS || [];
+  const cards =
+    mode === "motifs"
+      ? window.MYTH_MOTIF_CARDS || []
+      : window.MYTH_CARDS || [];
 
   const STORAGE_KEY = `mythology_cards_state_${mode}_v1`;
-  const VALID_LEVELS = ["ALL", "GRK", "NOR", "CEL", "EGY", "MES"];
+  const VALID_LEVELS =
+    mode === "motifs"
+      ? ["ALL", "COS", "GOD", "UND", "REL"]
+      : ["ALL", "GRK", "NOR", "CEL", "EGY", "MES"];
 
   const LEVEL_LABELS = {
     GRK: "🏛️ 希臘與羅馬神話",
     NOR: "❄️ 北歐神話",
     CEL: "🍀 凱爾特神話",
     EGY: "🏺 古埃及神話",
-    MES: "🧱 美索不達米亞／亞伯拉罕"
+    MES: "🧱 美索不達米亞／亞伯拉罕",
+    COS: "🔥 創世與滅世母題",
+    GOD: "⚡ 跨文明神格對照",
+    UND: "💀 冥界與靈魂歸宿",
+    REL: "⚔️ 神器、神獸與禁忌"
   };
 
   const state = {
@@ -306,9 +316,21 @@
 
     const visual = window.MYTH_VISUALS ? window.MYTH_VISUALS[card.id] : null;
     const lore = window.MYTH_LORE ? window.MYTH_LORE[card.id] : null;
+    const mythGraph =
+      mode === "myth" && window.MYTH_GENEALOGY_GRAPHS ? window.MYTH_GENEALOGY_GRAPHS[card.level] : null;
     const vc = window.VisualComponents;
 
     const combinedTabs = [];
+    if (mythGraph) {
+      combinedTabs.push({
+        id: "graph",
+        icon: "🌳",
+        label: "人物關係圖",
+        badge: "神譜圖解",
+        type: "mythgraph",
+        data: mythGraph
+      });
+    }
     if (visual && visual.tabs && visual.tabs.length) {
       combinedTabs.push(...visual.tabs);
     }

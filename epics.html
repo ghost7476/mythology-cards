@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>經典神話史詩現場｜World Mythology Mindmap Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3730A3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261221-4" />
+  <link rel="stylesheet" href="visuals.css?v=20261221-4" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-4" />
+  <style>
+    .scene-shell { max-width: 980px; margin: 18px auto 56px; padding: 0 16px; display: grid; gap: 18px; }
+    .scene-card { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 24px 26px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .scene-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .scene-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .scene-sys-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--theme-soft); color: var(--theme-primary); border: 1px solid var(--theme-border); }
+    .scene-era-text { font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
+    .scene-title { font-size: 1.45rem; font-weight: 900; color: var(--text-main); margin: 4px 0 8px; line-height: 1.35; }
+    .scene-summary { font-size: 0.96rem; color: var(--text-sub); line-height: 1.7; margin-bottom: 12px; }
+    .beats-list { display: grid; gap: 14px; margin-top: 16px; }
+    .beat-box { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; }
+    .beat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .beat-stage { font-size: 12px; font-weight: 800; color: var(--theme-primary); margin-bottom: 6px; }
+    .beat-quote { font-size: 15px; line-height: 1.75; color: var(--text-main); font-weight: 500; }
+    .bang-btn { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--theme-primary); background: var(--theme-soft); color: var(--theme-primary); font-size: 16px; font-weight: 900; cursor: pointer; display: grid; place-items: center; transition: all 0.15s ease; }
+    .bang-btn:hover, .bang-btn.open { background: var(--theme-primary); color: #fff; transform: scale(1.06); }
+    .beat-insight { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #CBD5E1; }
+    .beat-insight.open { display: block; }
+    .insight-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: #6D28D9; background: #F5F3FF; border: 1px solid #DDD6FE; border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+    .insight-title { font-size: 14.5px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+    .insight-detail { font-size: 13.5px; line-height: 1.7; color: var(--text-sub); margin-bottom: 10px; }
+    .insight-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scene-link-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-decoration: none; color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; }
+    .scene-link-btn:hover { background: #1D4ED8; color: #fff; }
+    .scene-link-btn.visual { color: #0F766E; background: #F0FDFA; border-color: #99F6E4; }
+    .scene-link-btn.visual:hover { background: #0F766E; color: #fff; }
+    .dark-mode .scene-card, .dark-mode .beat-box { background: #1E293B; border-color: #334155; }
+    .dark-mode .beat-insight { border-top-color: #475569; }
+    .dark-mode .insight-tag { background: rgba(109, 40, 217, 0.2); color: #DDD6FE; border-color: #6D28D9; }
+    .dark-mode .scene-link-btn { background: rgba(29, 78, 216, 0.2); color: #93C5FD; border-color: #1D4ED8; }
+    .dark-mode .scene-link-btn.visual { background: rgba(15, 118, 110, 0.2); color: #5EEAD4; border-color: #0F766E; }
+    @media (max-width: 760px) {
+      .scene-shell { padding: 0 10px; margin-top: 12px; gap: 14px; }
+      .scene-card { padding: 16px 14px; border-radius: 14px; }
+      .scene-title { font-size: 1.2rem; }
+      .beat-box { padding: 12px 12px; }
+      .beat-quote { font-size: 14px; }
+      .bang-btn { width: 32px; height: 32px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="經典史詩現場工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="https://ghost7476.github.io/" title="返回心智圖學習基地首頁">🏠 首頁</a>
+          <a class="nav-link-btn" href="index.html">🗺️ 五大神話主軸</a>
+          <a class="nav-link-btn" href="motifs.html">✨ 跨文明母題</a>
+          <a class="nav-link-btn active-page" href="epics.html">⚔️ 史詩現場</a>
+          <a class="nav-link-btn" href="reference.html">📚 關係圖與速查</a>
+          <a class="nav-link-btn" href="https://ghost7476.github.io/bible-history-cards/" target="_blank" rel="noopener" title="延伸對照：聖經歷史與跨宗教背景心智圖">📜 聖經對照 ↗</a>
+        </div>
+        <div class="toolbar-actions">
+          <button id="toggleAllInsightsBtn" class="tool-btn" type="button">📖 全部展開解析</button>
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="依神話體系篩選史詩現場">
+        <span class="species-row-label">⚔️ 史詩現場：</span>
+        <button class="level-tab active" data-sys-filter="ALL" type="button">全部（10 場）</button>
+        <button class="level-tab" data-sys-filter="GRK" type="button">🏛️ 希臘與羅馬（3）</button>
+        <button class="level-tab" data-sys-filter="NOR" type="button">❄️ 北歐（2）</button>
+        <button class="level-tab" data-sys-filter="CEL" type="button">🍀 凱爾特（2）</button>
+        <button class="level-tab" data-sys-filter="EGY" type="button">🏺 古埃及（1）</button>
+        <button class="level-tab" data-sys-filter="MES" type="button">🧱 美索不達米亞（2）</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>💡 <strong>使用方式：</strong>點擊每段史詩右側的 <strong>「！」驚嘆號</strong>，即可展開該轉折背後的神話母題與文化解析，並一鍵直達對應心智圖卡與 SVG 視覺圖表！</span>
+  </div>
+
+  <main class="scene-shell" id="sceneStage"></main>
+
+  <script src="data/visuals_overlay.js?v=20261221-4"></script>
+  <script src="data/epic_scenes.js?v=20261221-4"></script>
+  <script src="site_ux.js?v=20261221-4"></script>
+  <script>
+    (() => {
+      const scenes = window.MYTH_EPIC_SCENES || [];
+      const visuals = window.MYTH_VISUALS || {};
+      const stageEl = document.getElementById("sceneStage");
+      const toggleAllBtn = document.getElementById("toggleAllInsightsBtn");
+      const filterBtns = document.querySelectorAll("[data-sys-filter]");
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      let activeFilter = "ALL";
+      let allExpanded = false;
+
+      const hashId = window.location.hash.replace(/^#/, "");
+      if (hashId && ["GRK", "NOR", "CEL", "EGY", "MES"].includes(hashId)) {
+        activeFilter = hashId;
+        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.sysFilter === activeFilter));
+      }
+
+      function renderRefs(refs) {
+        return (refs || [])
+          .map((r) => {
+            const cardBtn = `<a class="scene-link-btn" href="${esc(r.url)}">→ 看圖卡：${esc(r.label)}</a>`;
+            let visualBtn = "";
+            if (r.visualTab && r.visualTab !== "mindmap" && visuals[r.id]) {
+              const baseUrl = r.url.split("?")[0];
+              visualBtn = `<a class="scene-link-btn visual" href="${esc(baseUrl)}?tab=${esc(r.visualTab)}">${esc(r.visualLabel || "📐 視覺分頁直達")}</a>`;
+            }
+            return cardBtn + visualBtn;
+          })
+          .join("");
+      }
+
+      function render() {
+        const list =
+          activeFilter === "ALL"
+            ? scenes
+            : scenes.filter((s) => s.system === activeFilter || s.id === activeFilter);
+
+        stageEl.innerHTML = list
+          .map(
+            (sc) => `
+          <article class="scene-card theme-${esc(sc.system)}" id="${esc(sc.id)}">
+            <header class="scene-head">
+              <div class="scene-meta">
+                <span class="scene-sys-badge">${esc(sc.sysLabel)} · ${esc(sc.id)}</span>
+                <span class="scene-era-text">${esc(sc.era)}</span>
+              </div>
+            </header>
+            <h2 class="scene-title">${esc(sc.title)}</h2>
+            <p class="scene-summary">${esc(sc.summary)}</p>
+            <div class="beats-list">
+              ${sc.beats
+                .map(
+                  (b) => `
+                <div class="beat-box">
+                  <div class="beat-top">
+                    <div>
+                      <div class="beat-stage">${esc(b.stage)}</div>
+                      <div class="beat-quote">${esc(b.quote)}</div>
+                    </div>
+                    <button class="bang-btn ${allExpanded ? "open" : ""}" type="button" title="點擊展開／收合神話解析" aria-label="展開神話解析">！</button>
+                  </div>
+                  <div class="beat-insight ${allExpanded ? "open" : ""}">
+                    <span class="insight-tag">${esc(b.tag)}</span>
+                    <div class="insight-title">${esc(b.title)}</div>
+                    <div class="insight-detail">${esc(b.detail)}</div>
+                    <div class="insight-links">${renderRefs(b.refs)}</div>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </article>
+        `
+          )
+          .join("");
+
+        stageEl.querySelectorAll(".bang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const insight = btn.closest(".beat-box").querySelector(".beat-insight");
+            const nextOpen = !insight.classList.contains("open");
+            insight.classList.toggle("open", nextOpen);
+            btn.classList.toggle("open", nextOpen);
+          });
+        });
+
+        if (hashId && document.getElementById(hashId)) {
+          document.getElementById(hashId).scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.sysFilter;
+          filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+          allExpanded = !allExpanded;
+          toggleAllBtn.textContent = allExpanded ? "📕 全部收合解析" : "📖 全部展開解析";
+          render();
+        });
+      }
+
+      const printBtn = document.getElementById("printBtn");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -65,6 +65,31 @@
   --theme-border: #C4B5FD;
   --theme-hl: rgba(109, 40, 217, 0.16);
 }
+/* 4 Cross-Mythology Motif Themes */
+.theme-COS {
+  --theme-primary: #C2410C;
+  --theme-soft: #FFF7ED;
+  --theme-border: #FDBA74;
+  --theme-hl: rgba(194, 65, 12, 0.16);
+}
+.theme-GOD {
+  --theme-primary: #2563EB;
+  --theme-soft: #EFF6FF;
+  --theme-border: #93C5FD;
+  --theme-hl: rgba(37, 99, 235, 0.16);
+}
+.theme-UND {
+  --theme-primary: #5B21B6;
+  --theme-soft: #F5F3FF;
+  --theme-border: #C4B5FD;
+  --theme-hl: rgba(91, 33, 182, 0.16);
+}
+.theme-REL {
+  --theme-primary: #0F766E;
+  --theme-soft: #F0FDFA;
+  --theme-border: #5EEAD4;
+  --theme-hl: rgba(15, 118, 110, 0.16);
+}
 
 * {
   box-sizing: border-box;
