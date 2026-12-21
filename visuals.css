@@ -1,0 +1,2213 @@
+/* ===========================
+   Shared Visual Learning Aids
+   (Slot Bar, Tabs, Matrix, Timeline, Scale, Venn, Arrows)
+   =========================== */
+
+/* 1. Grammar Slot Bar (常駐語序積木條) */
+.slot-bar-box {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.slot-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.slot-bar-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.slot-bar-hint {
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.slot-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slot-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  min-width: 68px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.slot-block-main {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.slot-block-role {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.slot-plus {
+  font-size: 14px;
+  font-weight: 900;
+  color: #94A3B8;
+  user-select: none;
+}
+
+/* Slot semantic colors */
+.slot-noun {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+.slot-particle {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+.slot-verb {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1E40AF;
+}
+.slot-core {
+  background: var(--theme-soft);
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+.slot-mod {
+  background: #F5F3FF;
+  border-color: #C4B5FD;
+  color: #5B21B6;
+}
+
+.slot-example-strip {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed #E2E8F0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.slot-ex-chip {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+
+/* 2. Card-Internal View Tabs (卡片內分頁切換) */
+.card-view-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 5px;
+  background: #F1F5F9;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.card-view-tab-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.card-view-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+
+.card-view-tab:hover {
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.card-view-tab.active {
+  background: #FFFFFF;
+  color: var(--theme-primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.card-view-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+}
+
+.card-view-panel {
+  display: none;
+}
+
+.card-view-panel.active {
+  display: block;
+  animation: viewTabFade 0.18s ease-out;
+}
+
+@keyframes viewTabFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* When exporting FULL learning card, show all panels stacked cleanly */
+.card-sheet.exporting-full .card-view-tabs {
+  display: none;
+}
+.card-sheet.exporting-full .card-view-panel {
+  display: block !important;
+  margin-bottom: 22px;
+  padding-top: 6px;
+}
+.card-sheet.exporting-full .card-view-panel + .card-view-panel {
+  border-top: 2px dashed #CBD5E1;
+  padding-top: 16px;
+}
+.card-sheet.exporting-full .export-section-divider {
+  display: flex !important;
+}
+
+.export-section-divider {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--theme-primary);
+  background: var(--theme-soft);
+  border: 1.5px solid var(--theme-border);
+  border-radius: 9px;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+}
+.export-divider-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.export-divider-meta {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #475569;
+  background: #FFFFFF;
+  border: 1px solid var(--theme-border);
+  padding: 1px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+
+/* Shared Panel Wrapper */
+.visual-panel-card {
+  background: #FFFFFF;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.visual-panel-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.visual-panel-sub {
+  font-size: 12.8px;
+  color: #475569;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+/* 3. Conjugation Matrix (動詞變形矩陣) */
+.matrix-table-wrap {
+  overflow-x: auto;
+  border-radius: 11px;
+  border: 1.5px solid #DCE3EA;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #FFFFFF;
+}
+
+.matrix-table th {
+  background: #F1F5F9;
+  color: #1E293B;
+  font-weight: 800;
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1.5px solid #CBD5E1;
+  white-space: nowrap;
+}
+
+.matrix-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid #E2E8F0;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+.matrix-table tr:last-child td {
+  border-bottom: none;
+}
+
+.matrix-table tr.is-exception td {
+  background: #FFFBEB;
+}
+
+.matrix-group-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mg-g1 { background: #DBEAFE; color: #1D4ED8; }
+.mg-g2 { background: #D1FAE5; color: #047857; }
+.mg-g3 { background: #F3E8FF; color: #7E22CE; }
+.mg-ex { background: #FEE2E2; color: #B91C1C; }
+
+.matrix-ending {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.matrix-rule {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--theme-primary);
+}
+
+.matrix-ex-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.matrix-ex-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  color: #111827;
+}
+
+.matrix-note-bar {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  font-size: 12.5px;
+  color: #991B1B;
+  line-height: 1.5;
+}
+
+/* 4. Timeline / Duration Track (時態／體貌時間軸) */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-track-card {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.timeline-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.timeline-tag {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFF;
+  padding: 2px 11px;
+  border-radius: 999px;
+}
+
+.timeline-nuance {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.timeline-svg-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.timeline-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.timeline-ex-row {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+/* 5. Politeness & Nuance Scale (語氣／禮貌度光譜尺) */
+.scale-svg-wrap {
+  width: 100%;
+  margin-bottom: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  padding: 10px 10px 6px;
+}
+
+.scale-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scale-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scale-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.scale-rank-badge {
+  flex-shrink: 0;
+  min-width: 78px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #FFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.scale-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.scale-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.scale-item-jp {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.scale-scene-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #E2E8F0;
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+
+/* 6. Venn / Swap Boundary Diagram (交集韋恩圖 / 替換邊界) */
+.venn-svg-wrap {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto 14px;
+}
+
+.venn-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.venn-zones-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.venn-zone {
+  border-radius: 11px;
+  padding: 11px 12px;
+  border: 1.5px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.venn-zone.zone-left {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+}
+.venn-zone.zone-mid {
+  background: #F5F3FF;
+  border-color: #C4B5FD;
+}
+.venn-zone.zone-right {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+}
+
+.venn-zone-head {
+  font-size: 12.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zone-left .venn-zone-head { color: #1D4ED8; }
+.zone-mid .venn-zone-head { color: #6D28D9; }
+.zone-right .venn-zone-head { color: #047857; }
+
+.venn-ex-card {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 8px 9px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.venn-ex-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.venn-ex-jp {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.45;
+}
+
+.venn-ex-bad {
+  margin-top: 4px;
+  font-size: 11.8px;
+  color: #B91C1C;
+  background: #FEF2F2;
+  padding: 3px 6px;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+.venn-ex-tip {
+  margin-top: 4px;
+  font-size: 11.8px;
+  color: #5B21B6;
+  background: #F5F3FF;
+  padding: 3px 6px;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+/* 7. Perspective / Direction Arrows (視角箭頭圖) */
+.arrows-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.arrow-card {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arrow-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.arrow-badge {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #FFF;
+}
+
+.arrow-svg-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 6px;
+}
+
+.arrow-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arrow-ex-box {
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: 1px solid #E2E8F0;
+}
+
+/* Export Dropdown / Mode Button */
+.export-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  padding: 5px;
+  min-width: 195px;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 200;
+}
+
+.export-menu.open {
+  display: flex;
+}
+
+.export-menu-item {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #1E293B;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.export-menu-item:hover {
+  background: #F1F5F9;
+}
+
+.export-menu-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748B;
+}
+
+.export-quiz-badge {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 11.2px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  text-align: center;
+}
+
+/* 8. Collocation Strip (高頻搭配詞膠囊列) */
+.colloc-strip-box {
+  background: #FAFCFF;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.colloc-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.colloc-strip-label {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #1E293B;
+}
+
+.colloc-strip-hint {
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.colloc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 8px;
+}
+
+.colloc-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.colloc-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.colloc-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.colloc-part {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.3;
+}
+
+.colloc-noun {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+.colloc-verb {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1D4ED8;
+}
+.colloc-adv {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #B45309;
+}
+.colloc-adj {
+  background: #FDF2F8;
+  border-color: #F9A8D4;
+  color: #BE185D;
+}
+.colloc-core {
+  background: var(--theme-soft);
+  border-color: var(--theme-border);
+  color: var(--theme-primary);
+}
+
+.colloc-join {
+  font-size: 11px;
+  font-weight: 900;
+  color: #94A3B8;
+  user-select: none;
+}
+
+.colloc-kana {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 11px;
+  color: #94A3B8;
+  line-height: 1.35;
+}
+
+.colloc-zh {
+  font-size: 12px;
+  color: #334155;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* 9. Pitch Accent & Transitive/Intransitive Tab (高低音／自他動詞分頁) */
+.accent-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.8px;
+  color: #475569;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.accent-pairs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accent-pair-row {
+  background: #F8FAFC;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.accent-pair-concept {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #CBD5E1;
+}
+
+.accent-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.accent-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.accent-side {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.accent-side.role-vi {
+  border-color: #99F6E4;
+  background: #FBFEFD;
+}
+.accent-side.role-vt {
+  border-color: #FED7AA;
+  background: #FFFDFA;
+}
+
+.accent-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.accent-word-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.accent-role-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.accent-role-pill.role-vi {
+  background: #CCFBF1;
+  color: #0F766E;
+}
+.accent-role-pill.role-vt {
+  background: #FFEDD5;
+  color: #C2410C;
+}
+.accent-role-pill.role-neutral {
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+}
+
+.accent-word {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.pitch-type-pill {
+  font-size: 10.8px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pt-heiban { background: #E0F2FE; color: #0369A1; }
+.pt-atamadaka { background: #FEE2E2; color: #B91C1C; }
+.pt-nakadaka { background: #F3E8FF; color: #7E22CE; }
+.pt-odaka { background: #FEF3C7; color: #B45309; }
+
+.pitch-svg-wrap {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 4px 8px;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+}
+
+.pitch-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.accent-zh {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.accent-ex-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+
+.accent-ex-jp {
+  font-family: "Noto Sans JP", "Noto Sans TC", sans-serif;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.accent-note {
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.accent-tip-bar {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--theme-soft);
+  border: 1px solid var(--theme-border);
+  font-size: 12.5px;
+  color: #1E293B;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .venn-zones-grid {
+    grid-template-columns: 1fr;
+  }
+  .scale-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .accent-pair-grid {
+    grid-template-columns: 1fr;
+  }
+  .colloc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   Clinical Reference & Vet Shared Decision-Making Tab
+   ========================================================= */
+.clinical-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+
+.clinical-header-box {
+  background: linear-gradient(135deg, #F0F9FF 0%, #EEF2FF 100%);
+  border: 1.5px solid #BFDBFE;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+html.dark-mode .clinical-header-box {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.25) 0%, rgba(49, 46, 129, 0.25) 100%);
+  border-color: rgba(147, 197, 253, 0.35);
+}
+
+.clinical-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1E3A8A;
+  margin-bottom: 4px;
+}
+html.dark-mode .clinical-title { color: #93C5FD; }
+
+.clinical-staging {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .clinical-grid { grid-template-columns: 1fr; }
+}
+
+.clinical-box {
+  background: var(--bg-card);
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+html.dark-mode .clinical-box {
+  background: #1E293B;
+  border-color: #334155;
+}
+
+.clinical-box-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clinical-ddx-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.clinical-ddx-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+html.dark-mode .clinical-ddx-chip {
+  background: #0F172A;
+  color: #CBD5E1;
+  border-color: #475569;
+}
+
+.clinical-workup-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.clinical-workup-table th,
+.clinical-workup-table td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px dashed #E2E8F0;
+  vertical-align: top;
+}
+html.dark-mode .clinical-workup-table th,
+html.dark-mode .clinical-workup-table td {
+  border-bottom-color: #334155;
+}
+.clinical-workup-table th {
+  font-weight: 800;
+  color: #475569;
+  background: #F8FAFC;
+}
+html.dark-mode .clinical-workup-table th {
+  color: #CBD5E1;
+  background: #0F172A;
+}
+
+.clinical-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.8px;
+  color: var(--text-main);
+}
+.clinical-list li {
+  padding-left: 16px;
+  position: relative;
+}
+.clinical-list li::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  font-weight: 900;
+  color: var(--theme-primary);
+}
+
+.clinical-contra-box {
+  background: #FEF2F2;
+  border: 1.5px solid #FECACA;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+html.dark-mode .clinical-contra-box {
+  background: rgba(153, 27, 27, 0.22);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+.clinical-contra-box .clinical-box-title {
+  color: #B91C1C;
+}
+html.dark-mode .clinical-contra-box .clinical-box-title {
+  color: #FCA5A5;
+}
+
+.clinical-ref-bar {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  background: var(--note-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+/* =========================================================
+   Mobile Optimization for Visual Tabs & Matrix Tables
+   ========================================================= */
+@media (max-width: 760px) {
+  .card-view-tabs {
+    padding: 6px 8px;
+  }
+  .card-view-tab-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  .card-view-tab-group::-webkit-scrollbar {
+    display: none;
+  }
+  .card-view-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+  .matrix-table-wrap::before {
+    content: "↔ 左右滑動查看完整表格";
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 4px;
+    text-align: right;
+  }
+}
+
+
+/* ===========================
+   9. Minimalist Acupoint Locator SVG Box
+   =========================== */
+.acupoint-locator-box {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 14px;
+  align-items: center;
+  background: #FAF6ED;
+  border: 1.5px solid #DFD5C2;
+  border-radius: 14px;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+}
+
+.ac-svg-col {
+  background: #FFFDF9;
+  border: 1px solid #E6DEC9;
+  border-radius: 11px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-svg-col svg {
+  width: 100%;
+  max-width: 256px;
+  height: auto;
+  display: block;
+}
+
+.ac-body-fill {
+  fill: #F5EFE2;
+  stroke: #7D7264;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ac-line {
+  fill: none;
+  stroke: #7D7264;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ac-line-soft {
+  fill: none;
+  stroke: #A89D8D;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.ac-guide {
+  fill: none;
+  stroke: #B8AD9B;
+  stroke-width: 1.15;
+  stroke-dasharray: 3.5 3;
+}
+
+.ac-lm-dot {
+  fill: #9C9180;
+}
+
+.ac-lm {
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: #7D7264;
+}
+
+.ac-pulse {
+  fill: rgba(201, 59, 59, 0.2);
+  stroke: rgba(201, 59, 59, 0.55);
+  stroke-width: 1.2;
+}
+
+.ac-dot {
+  fill: #C93B3B;
+}
+
+.ac-callout-line {
+  stroke: #C93B3B;
+  stroke-width: 1.3;
+}
+
+.ac-point-label {
+  font-size: 11px;
+  font-weight: 900;
+  fill: #A83226;
+}
+
+.ac-measure-line {
+  stroke: #1E565E;
+  stroke-width: 1.5;
+  stroke-dasharray: 2.5 2;
+}
+
+.ac-measure-text {
+  font-size: 10px;
+  font-weight: 800;
+  fill: #1E565E;
+}
+
+.ac-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ac-info-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ac-info-badge {
+  font-size: 12px;
+  font-weight: 900;
+  color: #1E565E;
+  background: #E8F3F2;
+  border: 1px solid #9EC5C7;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.ac-meridian-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6B5E4E;
+}
+
+.ac-info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: #3A332A;
+  line-height: 1.5;
+}
+
+.ac-info-row strong {
+  color: #1E565E;
+}
+
+.ac-caution-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #A83226;
+  background: #FDF0EE;
+  border: 1px solid #E5B4AE;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* Dark Mode for Acupoint Locator */
+html.dark-mode .acupoint-locator-box {
+  background: #162032;
+  border-color: #334155;
+}
+
+html.dark-mode .ac-svg-col {
+  background: #0F172A;
+  border-color: #334155;
+}
+
+html.dark-mode .ac-body-fill {
+  fill: #1E293B;
+  stroke: #94A3B8;
+}
+
+html.dark-mode .ac-line {
+  stroke: #94A3B8;
+}
+
+html.dark-mode .ac-line-soft {
+  stroke: #64748B;
+}
+
+html.dark-mode .ac-guide {
+  stroke: #475569;
+}
+
+html.dark-mode .ac-lm {
+  fill: #94A3B8;
+}
+
+html.dark-mode .ac-point-label {
+  fill: #FCA5A5;
+}
+
+html.dark-mode .ac-measure-line {
+  stroke: #5EEAD4;
+}
+
+html.dark-mode .ac-measure-text {
+  fill: #5EEAD4;
+}
+
+html.dark-mode .ac-info-badge {
+  background: rgba(30, 86, 94, 0.45);
+  color: #99F6E4;
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+html.dark-mode .ac-meridian-pill {
+  color: #94A3B8;
+}
+
+html.dark-mode .ac-info-rows {
+  color: #E2E8F0;
+}
+
+html.dark-mode .ac-info-rows strong {
+  color: #5EEAD4;
+}
+
+html.dark-mode .ac-caution-pill {
+  background: rgba(153, 27, 27, 0.35);
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+@media (max-width: 720px) {
+  .acupoint-locator-box {
+    grid-template-columns: 1fr;
+    padding: 11px 12px;
+    gap: 10px;
+  }
+  .ac-svg-col svg {
+    max-width: 230px;
+  }
+}
+
+/* Gemini-generated Muscle Anatomy Illustrations */
+.muscle-img-col {
+  padding: 6px;
+  background: #F8FAFC;
+  border-radius: 12px;
+  overflow: hidden;
+}
+html.dark-mode .muscle-img-col {
+  background: #F1F5F9;
+}
+.muscle-anatomy-img {
+  width: 100%;
+  max-height: 205px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+
+/* =========================================================
+   Bible History, Theology & Comparative Religion Extensions
+   ========================================================= */
+
+/* Verse Coordinate Badge Row */
+.verse-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.verse-row-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-sub);
+}
+
+.verse-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--theme-primary);
+  background: var(--theme-soft);
+  border: 1px solid var(--theme-border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.verse-link-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  background: var(--theme-primary);
+  color: #ffffff;
+}
+
+.era-range-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+}
+
+.ux-provider-select {
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+/* Theology Overlay Panel */
+.bible-overlay-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.bible-subcard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.bible-subcard-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--theme-primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key-verse-list {
+  display: grid;
+  gap: 10px;
+}
+
+.key-verse-item {
+  background: var(--theme-soft);
+  border-left: 4px solid var(--theme-primary);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.key-verse-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.key-verse-version {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.key-verse-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.original-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.original-term-chip {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.original-term-word {
+  font-size: 14px;
+  font-weight: 900;
+  color: #1E293B;
+  margin-bottom: 3px;
+}
+
+.original-term-meaning {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.theology-points-list {
+  display: grid;
+  gap: 10px;
+}
+
+.theology-point-item {
+  background: #FAF8F4;
+  border: 1px solid #E5DFD2;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.theology-point-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+
+.theology-point-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.65;
+}
+
+.perspectives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.perspective-card {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.perspective-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #4338CA;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+}
+
+.perspective-view {
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* Comparative Religion Overlay Panel */
+.religion-context-text {
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.polemic-table-wrap {
+  overflow-x: auto;
+}
+
+.polemic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.polemic-table th,
+.polemic-table td {
+  border: 1px solid #E2E8F0;
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.polemic-table th {
+  background: #F1F5F9;
+  color: #1E293B;
+  font-weight: 800;
+}
+
+.polemic-table td:first-child {
+  font-weight: 800;
+  color: var(--theme-primary);
+  white-space: nowrap;
+}
+
+.archaeology-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.related-rel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.related-rel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F766E;
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+  text-decoration: none;
+}
+
+.related-rel-chip:hover {
+  background: #0F766E;
+  color: #FFFFFF;
+}
+
+/* Desktop Toolbar Auto-Shrink on Scroll (smooth & jitter-free) */
+.app-toolbar {
+  overflow-anchor: none;
+}
+@media (min-width: 761px) {
+  .app-toolbar .species-filter-row {
+    max-height: 80px;
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.2s ease, opacity 0.16s ease, margin 0.2s ease, padding 0.2s ease;
+  }
+  .app-toolbar.toolbar-compact {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .app-toolbar.toolbar-compact .species-filter-row {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    pointer-events: none;
+  }
+}
+
+/* Dark Mode Overrides for Bible Extensions */
+.dark-mode .bible-subcard,
+.dark-mode .original-term-chip,
+.dark-mode .theology-point-item,
+.dark-mode .perspective-card {
+  background: #1E293B;
+  border-color: #334155;
+}
+
+.dark-mode .key-verse-item {
+  background: rgba(212, 163, 115, 0.12);
+}
+
+.dark-mode .key-verse-text,
+.dark-mode .original-term-word,
+.dark-mode .theology-point-item strong,
+.dark-mode .polemic-table th {
+  color: #F1F5F9;
+}
+
+.dark-mode .original-term-meaning,
+.dark-mode .theology-point-item p,
+.dark-mode .perspective-view,
+.dark-mode .religion-context-text,
+.dark-mode .archaeology-list,
+.dark-mode .polemic-table td {
+  color: #CBD5E1;
+}
+
+.dark-mode .polemic-table th {
+  background: #0F172A;
+}
+
+.dark-mode .polemic-table th,
+.dark-mode .polemic-table td {
+  border-color: #334155;
+}
+
+.dark-mode .era-range-pill,
+.dark-mode .ux-provider-select {
+  background: #1E293B;
+  color: #E2E8F0;
+  border-color: #475569;
+}
+
+.dark-mode .perspective-badge {
+  background: rgba(99, 102, 241, 0.2);
+  color: #C7D2FE;
+  border-color: #4F46E5;
+}
+
+
+/* =========================================================
+   Mobile Responsive Polish (<= 760px)
+   ========================================================= */
+@media (max-width: 760px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 14px;
+  }
+
+  .level-badge {
+    font-size: 13px;
+    padding: 3px 10px;
+  }
+
+  .header-sub {
+    font-size: 12px;
+  }
+
+  .header-main {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .core-bar {
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0 10px;
+    padding: 8px 10px;
+  }
+
+  .verse-badge-row {
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+  }
+
+  .verse-link-badge {
+    font-size: 12px;
+    padding: 3px 9px;
+  }
+
+  .card-view-tab-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .card-view-tab-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-view-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+
+  .ux-mini-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .ux-provider-select {
+    flex: 1 1 130px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bible-subcard {
+    padding: 12px 12px;
+  }
+
+  .original-terms-grid,
+  .perspectives-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .polemic-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+  }
+
+  .polemic-table {
+    font-size: 12.5px;
+    min-width: 460px;
+  }
+
+  .polemic-table td:first-child {
+    white-space: normal;
+    min-width: 92px;
+  }
+}
+
+
+/* Desktop hides mobile-only accordion toggle in drawer */
+.ux-mobile-only-btn {
+  display: none;
+}
+
+/* Sleek Mobile Topbar Capsule & Tab Visibility Polish */
+@media (max-width: 760px) {
+  .ux-mobile-only-btn {
+    display: inline-flex;
+  }
+
+  .mobile-nav-shell {
+    gap: 6px;
+  }
+
+  .page-nav-group {
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  .page-nav-group .nav-link-btn {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  .mobile-nav-controls {
+    background: rgba(124, 74, 45, 0.08);
+    border: 1px solid rgba(124, 74, 45, 0.2);
+    border-radius: 999px;
+    padding: 2px 3px;
+    gap: 2px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+
+  html.dark-mode .mobile-nav-controls {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+
+  .mobile-pill-btn {
+    border: none !important;
+    background: transparent !important;
+    color: var(--theme-primary) !important;
+    width: 28px;
+    height: 28px;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html.dark-mode .mobile-pill-btn {
+    color: #E2E8F0 !important;
+  }
+
+  .mobile-pill-btn.active {
+    background: var(--theme-primary) !important;
+    color: #FFFFFF !important;
+  }
+
+  .mobile-pill-divider {
+    width: 1px;
+    height: 14px;
+    background: rgba(124, 74, 45, 0.22);
+    flex-shrink: 0;
+  }
+
+  html.dark-mode .mobile-pill-divider {
+    background: rgba(148, 163, 184, 0.28);
+  }
+}
+
+
+/* =========================================================
+   Bible SVG Map & Genealogy / Anti-Confusion Tree Styles
+   ========================================================= */
+.bmap-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 12px;
+}
+
+.bmap-svg-wrap svg {
+  width: 100%;
+  min-width: 480px;
+  height: auto;
+  display: block;
+}
+
+.bmap-land-bg {
+  fill: #F9F5EC;
+  stroke: #DFD5C3;
+  stroke-width: 1.5;
+}
+
+.bmap-stops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bmap-stop-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.bmap-stop-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.bmap-stop-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 2px;
+}
+
+.bmap-stop-desc {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.55;
+}
+
+/* Family Tree / Disambiguation */
+.ftree-wrap {
+  display: grid;
+  gap: 6px;
+}
+
+.ftree-tier {
+  background: #FAF8F4;
+  border: 1px solid #E5DFD2;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ftree-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ftree-tier-badge {
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.ftree-tier-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1E293B;
+}
+
+.ftree-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.ftree-node {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ftree-node.is-highlight {
+  border-color: var(--theme-primary);
+  background: var(--theme-soft);
+}
+
+.ftree-node-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.ftree-node-name {
+  font-size: 14px;
+  font-weight: 900;
+  color: #1E293B;
+}
+
+.ftree-node-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--theme-primary);
+  background: rgba(124, 74, 45, 0.12);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.ftree-node-era {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748B;
+  margin-bottom: 4px;
+}
+
+.ftree-node-desc {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.ftree-node-verse {
+  margin-top: 6px;
+}
+
+.ftree-connector {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #94A3B8;
+  line-height: 1;
+}
+
+/* Dark Mode for Maps & Trees */
+.dark-mode .bmap-land-bg {
+  fill: #161F30;
+  stroke: #334155;
+}
+
+.dark-mode .bmap-pt-label {
+  fill: #F1F5F9;
+}
+
+.dark-mode .bmap-stop-card,
+.dark-mode .ftree-tier,
+.dark-mode .ftree-node {
+  background: #1E293B;
+  border-color: #334155;
+}
+
+.dark-mode .ftree-node.is-highlight {
+  background: rgba(212, 163, 115, 0.14);
+  border-color: #D4A373;
+}
+
+.dark-mode .bmap-stop-title,
+.dark-mode .ftree-tier-title,
+.dark-mode .ftree-node-name {
+  color: #F1F5F9;
+}
+
+.dark-mode .bmap-stop-desc,
+.dark-mode .ftree-node-desc {
+  color: #CBD5E1;
+}
+
+@media (max-width: 760px) {
+  .bmap-stops-grid,
+  .ftree-nodes-grid {
+    grid-template-columns: 1fr;
+  }
+}

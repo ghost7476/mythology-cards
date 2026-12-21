@@ -1,0 +1,17 @@
+{
+  "name": "世界五大神話體系心智圖",
+  "short_name": "神話心智圖",
+  "description": "純靜態希臘羅馬、北歐、凱爾特、古埃及與美索不達米亞／亞伯拉罕傳統神話互動心智圖與跨文明對照 PWA。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F3EE",
+  "theme_color": "#3730A3",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

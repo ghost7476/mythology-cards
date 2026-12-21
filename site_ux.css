@@ -1,0 +1,596 @@
+/* ===========================
+   Global Site UX:
+   1. Dark Mode (護眼深色模式)
+   2. Font Size Scaling (字體縮放)
+   3. Global Ctrl+K Command Palette (全站搜尋)
+   4. Social 9:16 Story Card Export Canvas
+   =========================== */
+
+/* UX Toolbar Mini Controls */
+.ux-mini-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ux-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1.5px solid #D1D9E2;
+  background: #FFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ux-icon-btn[hidden],
+.export-menu-item[hidden] {
+  display: none !important;
+}
+
+.ux-icon-btn:hover {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+.ux-kbd {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #E2E8F0;
+  color: #475569;
+  letter-spacing: 0.2px;
+}
+
+.ux-install-btn {
+  border-color: #0F766E;
+  background: #F0FDFA;
+  color: #0F766E;
+}
+.ux-install-btn:hover {
+  background: #0F766E;
+  color: #FFF;
+}
+
+/* Font Size Scaling */
+html.font-scale-lg .jp-text,
+html.font-scale-lg .dialogue-jp {
+  font-size: 17px !important;
+}
+html.font-scale-lg .zh-text,
+html.font-scale-lg .dialogue-zh,
+html.font-scale-lg .core-text,
+html.font-scale-lg .memory-text {
+  font-size: 14.8px !important;
+}
+html.font-scale-lg .kana-text,
+html.font-scale-lg .dialogue-kana {
+  font-size: 13.2px !important;
+}
+
+/* ===========================
+   Dark Mode Theme
+   =========================== */
+html.dark-mode {
+  color-scheme: dark;
+}
+
+html.dark-mode body {
+  background-color: #0B1120;
+  color: #E2E8F0;
+}
+
+html.dark-mode .app-toolbar {
+  background: rgba(15, 23, 42, 0.94);
+  border-bottom-color: #1E293B;
+}
+
+html.dark-mode .level-tab,
+html.dark-mode .tool-btn,
+html.dark-mode .nav-btn,
+html.dark-mode .nav-select,
+html.dark-mode .search-input,
+html.dark-mode .ux-icon-btn,
+html.dark-mode .opt-btn,
+html.dark-mode .kana-tab {
+  background: #1E293B;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+html.dark-mode .tool-btn.primary {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFF;
+}
+
+html.dark-mode .ux-kbd {
+  background: #334155;
+  color: #CBD5E1;
+}
+
+html.dark-mode .voice-tip-bar {
+  background: #172554;
+  border-color: #1D4ED8;
+  color: #BFDBFE;
+}
+
+html.dark-mode .card-sheet,
+html.dark-mode .kana-sheet {
+  background-color: #111827;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 0.9px, transparent 0.9px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html.dark-mode .branch-card,
+html.dark-mode .visual-panel-card,
+html.dark-mode .chat-bubble,
+html.dark-mode .insight-item,
+html.dark-mode .venn-ex-card,
+html.dark-mode .arrow-ex-box,
+html.dark-mode .timeline-ex-row,
+html.dark-mode .kana-cell-btn,
+html.dark-mode .kana-stroke-box,
+html.dark-mode .export-menu,
+html.dark-mode .matrix-table {
+  background: #1E293B;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+html.dark-mode .core-bar,
+html.dark-mode .slot-bar-box,
+html.dark-mode .card-view-tabs,
+html.dark-mode .scene-bar,
+html.dark-mode .tips-box,
+html.dark-mode .timeline-track-card,
+html.dark-mode .scale-item,
+html.dark-mode .arrow-card,
+html.dark-mode .kana-detail-panel,
+html.dark-mode .kana-tip,
+html.dark-mode .branch-note,
+html.dark-mode .memory-box {
+  background: #172033;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+html.dark-mode .mistake-box {
+  background: #2A161B;
+  border-color: #7F1D1D;
+}
+
+html.dark-mode .insight-panel {
+  background: #1F1B14;
+  border-color: #78350F;
+}
+
+html.dark-mode .card-view-tab.active {
+  background: #0F172A;
+  color: #38BDF8;
+}
+
+html.dark-mode .card-view-tab,
+html.dark-mode .matrix-table th,
+html.dark-mode .speaker-name,
+html.dark-mode .visual-panel-sub,
+html.dark-mode .scene-text,
+html.dark-mode .tips-list li,
+html.dark-mode .insight-explain,
+html.dark-mode .kana-detail-tip {
+  color: #CBD5E1;
+}
+
+html.dark-mode .matrix-table th {
+  background: #0F172A;
+  border-bottom-color: #334155;
+}
+
+html.dark-mode .matrix-table td {
+  border-bottom-color: #334155;
+}
+
+html.dark-mode .matrix-table tr.is-exception td {
+  background: #2C2111;
+}
+
+html.dark-mode .jp-text,
+html.dark-mode .dialogue-jp,
+html.dark-mode .venn-ex-jp,
+html.dark-mode .scale-item-jp,
+html.dark-mode .matrix-ex-jp,
+html.dark-mode .visual-panel-title,
+html.dark-mode .insight-term,
+html.dark-mode .k-main,
+html.dark-mode .kana-big-h,
+html.dark-mode .export-menu-item {
+  color: #F8FAFC;
+}
+
+html.dark-mode .zh-text,
+html.dark-mode .dialogue-zh,
+html.dark-mode .core-text,
+html.dark-mode .memory-text,
+html.dark-mode .mistake-why {
+  color: #CBD5E1;
+}
+
+html.dark-mode .grammar-hl {
+  color: #F8FAFC;
+}
+
+html.dark-mode .hub-outer {
+  background: #0F172A;
+}
+
+html.dark-mode .export-menu-item:hover {
+  background: #334155;
+}
+
+html.dark-mode .dialogue-row.side-right .chat-bubble {
+  background: #16262E;
+  border-color: #0F766E;
+}
+
+html.dark-mode .venn-zone.zone-left { background: #172554; border-color: #1D4ED8; }
+html.dark-mode .venn-zone.zone-mid  { background: #2E1065; border-color: #6D28D9; }
+html.dark-mode .venn-zone.zone-right { background: #064E3B; border-color: #059669; }
+html.dark-mode .zone-left .venn-zone-head { color: #93C5FD; }
+html.dark-mode .zone-mid .venn-zone-head { color: #DDD6FE; }
+html.dark-mode .zone-right .venn-zone-head { color: #6EE7B7; }
+
+/* Keep PNG export crisp on white background even in dark mode */
+.card-sheet.exporting {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+}
+
+/* ===========================
+   Global Command Palette (Ctrl+K)
+   =========================== */
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 14px 20px;
+}
+
+.cmdk-backdrop.open {
+  display: flex;
+}
+
+.cmdk-modal {
+  width: 100%;
+  max-width: 640px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 78vh;
+}
+
+html.dark-mode .cmdk-modal {
+  background: #0F172A;
+  border-color: #334155;
+}
+
+.cmdk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+html.dark-mode .cmdk-head {
+  border-bottom-color: #1E293B;
+}
+
+.cmdk-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+html.dark-mode .cmdk-input {
+  color: #F8FAFC;
+}
+
+.cmdk-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+html.dark-mode .cmdk-filters {
+  background: #111827;
+  border-bottom-color: #1E293B;
+}
+
+.cmdk-pill {
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #475569;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+html.dark-mode .cmdk-pill {
+  background: #1E293B;
+  border-color: #334155;
+  color: #CBD5E1;
+}
+
+.cmdk-pill.active {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.cmdk-list {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.12s ease;
+}
+
+.cmdk-item:hover,
+.cmdk-item.active {
+  background: #F0FDFA;
+  border-color: #99F6E4;
+}
+
+html.dark-mode .cmdk-item:hover,
+html.dark-mode .cmdk-item.active {
+  background: #1E293B;
+  border-color: #0F766E;
+}
+
+.cmdk-item-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.cmdk-item-title {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.dark-mode .cmdk-item-title {
+  color: #F8FAFC;
+}
+
+.cmdk-item-sub {
+  font-size: 12px;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+html.dark-mode .cmdk-item-sub {
+  color: #94A3B8;
+}
+
+.cmdk-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  color: #FFF;
+}
+
+.cmdk-b-grammar { background: #0E7C86; }
+.cmdk-b-vocab   { background: #C85A17; }
+.cmdk-b-dialogue { background: #7B3FA0; }
+
+.cmdk-empty {
+  text-align: center;
+  padding: 28px 16px;
+  font-size: 13px;
+  color: #64748B;
+}
+
+.cmdk-foot {
+  padding: 7px 16px;
+  border-top: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  font-size: 11.5px;
+  color: #64748B;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+html.dark-mode .cmdk-foot {
+  background: #111827;
+  border-top-color: #1E293B;
+}
+
+/* ===========================
+   9:16 Social Story Card (Offscreen Render Staging)
+   =========================== */
+.story-export-stage {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 540px;
+  min-height: 960px;
+  padding: 42px 34px 36px;
+  background: linear-gradient(160deg, #F8FAFC 0%, #EEF6F5 100%);
+  color: #0F172A;
+  font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.story-top-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: var(--story-accent, #0F766E);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 900;
+  padding: 6px 16px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+}
+
+.story-title {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: #0F172A;
+  margin-top: 10px;
+}
+
+.story-core-card {
+  background: #FFFFFF;
+  border-left: 6px solid var(--story-accent, #0F766E);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.story-core-label {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--story-accent, #0F766E);
+  margin-bottom: 6px;
+}
+
+.story-core-text {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1E293B;
+}
+
+.story-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.story-ex-item {
+  background: #FFFFFF;
+  border: 1.5px solid #DCE3EA;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.story-ex-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.45;
+}
+
+.story-ex-kana {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13.5px;
+  color: #64748B;
+  margin-top: 3px;
+}
+
+.story-ex-zh {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 5px;
+}
+
+.story-memory-box {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.story-memory-head {
+  font-size: 14px;
+  font-weight: 900;
+  color: #B45309;
+  margin-bottom: 4px;
+}
+
+.story-memory-text {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #78350F;
+  line-height: 1.55;
+}
+
+.story-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1.5px dashed #CBD5E1;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #475569;
+}
+
+@media print {
+  .ux-mini-group,
+  .cmdk-backdrop {
+    display: none !important;
+  }
+}
