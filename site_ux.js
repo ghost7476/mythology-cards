@@ -51,6 +51,38 @@
     `;
     toolbarActions.appendChild(group);
 
+    // Clean 2-Tier Desktop Toolbar Organizer (zero-FOUC pre-rendered aware)
+    const toolbarInnerEl = document.querySelector(".app-toolbar .toolbar-inner");
+    const rowTopEl = toolbarInnerEl?.querySelector(".toolbar-row-top");
+    const pageNavEl = rowTopEl?.querySelector(".page-nav-group");
+    if (toolbarInnerEl && rowTopEl && pageNavEl) {
+      toolbarInnerEl.classList.add("is-two-tier");
+      rowTopEl.classList.add("toolbar-nav-row");
+      pageNavEl.classList.add("nav-links-group");
+      rowTopEl.appendChild(group);
+
+      const existingSubRow = toolbarInnerEl.querySelector(".toolbar-sub-row");
+      if (existingSubRow) {
+        if (toolbarActions.children.length === 0) {
+          toolbarActions.remove();
+          if (existingSubRow.children.length === 0) existingSubRow.remove();
+        }
+      } else {
+        const filterRowEl = toolbarInnerEl.querySelector(".species-filter-row");
+        const hasPageActions = toolbarActions.children.length > 0;
+        if (filterRowEl || hasPageActions) {
+          const subRow = document.createElement("div");
+          subRow.className = "toolbar-sub-row";
+          if (filterRowEl) subRow.appendChild(filterRowEl);
+          if (hasPageActions) subRow.appendChild(toolbarActions);
+          else toolbarActions.remove();
+          toolbarInnerEl.appendChild(subRow);
+        } else {
+          toolbarActions.remove();
+        }
+      }
+    }
+
     installBtnEl = document.getElementById("uxInstallBtn");
 
     const darkBtn = document.getElementById("uxDarkBtn");

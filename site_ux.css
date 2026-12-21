@@ -594,3 +594,187 @@ html.dark-mode .cmdk-foot {
     display: none !important;
   }
 }
+
+/* ===========================
+   Unified 2-Tier Desktop Toolbar Layout
+   =========================== */
+.app-toolbar .toolbar-inner,
+.toolbar-inner.is-two-tier {
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.toolbar-inner.is-two-tier .toolbar-row-top.toolbar-nav-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-inner.is-two-tier .mobile-nav-shell {
+  display: contents;
+}
+
+.page-nav-group.nav-links-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.app-toolbar .nav-link-btn,
+.page-nav-group.nav-links-group .nav-link-btn {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #334155 !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.app-toolbar .nav-link-btn:focus:not(:focus-visible),
+.page-nav-group.nav-links-group .nav-link-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.app-toolbar .nav-link-btn:hover,
+.page-nav-group.nav-links-group .nav-link-btn:hover {
+  background: #FFFFFF !important;
+  color: #0F766E !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.page-nav-group.nav-links-group .nav-link-btn.active-page {
+  background: #FFFFFF !important;
+  color: #0F766E !important;
+  border-color: #CBD5E1 !important;
+  font-weight: 800;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.1);
+}
+
+.toolbar-nav-row .ux-mini-group {
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.toolbar-sub-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.toolbar-sub-row .species-filter-row {
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.toolbar-sub-row .level-tab {
+  font-size: 12.5px;
+  padding: 4px 11px;
+}
+
+.toolbar-sub-row .toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.toolbar-sub-row .search-input {
+  width: 220px;
+}
+
+/* Desktop scroll-compact: collapse Row 2 cleanly */
+@media (min-width: 761px) {
+  .app-toolbar.toolbar-compact .toolbar-sub-row {
+    display: none;
+  }
+}
+
+/* Dark mode for unified 2-tier desktop toolbar */
+html.dark-mode .page-nav-group.nav-links-group {
+  background: #172033;
+  border-color: #334155;
+}
+
+html.dark-mode .page-nav-group.nav-links-group .nav-link-btn {
+  color: #CBD5E1 !important;
+}
+
+html.dark-mode .page-nav-group.nav-links-group .nav-link-btn:hover,
+html.dark-mode .page-nav-group.nav-links-group .nav-link-btn.active-page {
+  background: #0F172A !important;
+  color: #38BDF8 !important;
+  border-color: #475569 !important;
+}
+
+html.dark-mode .toolbar-sub-row {
+  border-top-color: #1E293B;
+}
+
+@media (max-width: 760px) {
+  .toolbar-inner.is-two-tier .mobile-nav-shell {
+    display: flex;
+    width: 100%;
+  }
+
+  .toolbar-inner.is-two-tier .toolbar-row-top.toolbar-nav-row,
+  .toolbar-sub-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .page-nav-group.nav-links-group {
+    width: 100%;
+    padding: 5px;
+  }
+
+  .page-nav-group.nav-links-group .nav-link-btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .toolbar-sub-row .toolbar-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .toolbar-sub-row .search-input {
+    width: 100%;
+  }
+
+  .app-toolbar:has(.mobile-nav-controls):not(.mobile-tools-open) .toolbar-nav-row > .ux-mini-group,
+  .app-toolbar:has(.mobile-nav-controls):not(.mobile-tools-open) .toolbar-sub-row .toolbar-actions {
+    display: none !important;
+  }
+}

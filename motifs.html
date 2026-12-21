@@ -12,13 +12,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221-3" />
   <link rel="stylesheet" href="visuals.css?v=20261221-3" />
-  <link rel="stylesheet" href="site_ux.css?v=20261221-3" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="跨文明神話母題工具列">
-    <div class="toolbar-inner">
-      <div class="toolbar-row-top">
-        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
           <a class="nav-link-btn" href="https://vicatlas.cc/" title="返回心智圖學習基地首頁">🏠 首頁</a>
           <a class="nav-link-btn" href="index.html">🗺️ 五大神話主軸</a>
           <a class="nav-link-btn active-page" href="motifs.html">✨ 跨文明母題</a>
@@ -26,7 +26,16 @@
           <a class="nav-link-btn" href="reference.html">📚 關係圖與速查</a>
           <a class="nav-link-btn" href="https://vicatlas.cc/bible-history-cards/" target="_blank" rel="noopener" title="延伸對照：聖經歷史與跨宗教背景心智圖">📜 聖經對照 ↗</a>
         </div>
-
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="母題分類篩選">
+        <span class="species-row-label">✨ 母題分類：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部（16）</button>
+        <button class="level-tab" data-level="COS" type="button">🔥 創世與滅世（4）</button>
+        <button class="level-tab" data-level="GOD" type="button">⚡ 跨文明神格（4）</button>
+        <button class="level-tab" data-level="UND" type="button">💀 冥界與靈魂（4）</button>
+        <button class="level-tab" data-level="REL" type="button">⚔️ 神器神獸禁忌（4）</button>
+      </div>
         <div class="toolbar-actions">
           <input id="searchInput" class="search-input" type="search" placeholder="搜尋跨神話母題（如：大洪水、雷神、詭計之神、冥界、屠龍、世界軸、神器）..." aria-label="搜尋跨文明神話母題卡" />
           <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
@@ -55,15 +64,6 @@
           <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
         </div>
       </div>
-
-      <div class="species-filter-row" role="tablist" aria-label="母題分類篩選">
-        <span class="species-row-label">✨ 母題分類：</span>
-        <button class="level-tab active" data-level="ALL" type="button">全部（16）</button>
-        <button class="level-tab" data-level="COS" type="button">🔥 創世與滅世（4）</button>
-        <button class="level-tab" data-level="GOD" type="button">⚡ 跨文明神格（4）</button>
-        <button class="level-tab" data-level="UND" type="button">💀 冥界與靈魂（4）</button>
-        <button class="level-tab" data-level="REL" type="button">⚔️ 神器神獸禁忌（4）</button>
-      </div>
     </div>
   </nav>
 
@@ -86,6 +86,6 @@
   <script src="data/lore_overlay.js?v=20261221-4"></script>
   <script src="visuals.js?v=20261221-4"></script>
   <script src="app.js?v=20261221-4"></script>
-  <script src="site_ux.js?v=20261221-4"></script>
+  <script src="site_ux.js?v=20261221-100"></script>
 </body>
 </html>

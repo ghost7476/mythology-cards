@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221-4" />
   <link rel="stylesheet" href="visuals.css?v=20261221-4" />
-  <link rel="stylesheet" href="site_ux.css?v=20261221-4" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
   <style>
     .ref-shell { max-width: 1220px; margin: 18px auto 52px; padding: 0 16px; }
     .ref-panel { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
@@ -55,9 +55,9 @@
 </head>
 <body>
   <nav class="app-toolbar" aria-label="神譜與速查工具列">
-    <div class="toolbar-inner">
-      <div class="toolbar-row-top">
-        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
           <a class="nav-link-btn" href="https://vicatlas.cc/" title="返回心智圖學習基地首頁">🏠 首頁</a>
           <a class="nav-link-btn" href="index.html">🗺️ 五大神話主軸</a>
           <a class="nav-link-btn" href="motifs.html">✨ 跨文明母題</a>
@@ -65,15 +65,16 @@
           <a class="nav-link-btn active-page" href="reference.html">📚 關係圖與速查</a>
           <a class="nav-link-btn" href="https://vicatlas.cc/bible-history-cards/" target="_blank" rel="noopener" title="延伸對照：聖經歷史與跨宗教背景心智圖">📜 聖經對照 ↗</a>
         </div>
-        <div class="toolbar-actions"></div>
       </div>
-
-      <div class="species-filter-row" role="tablist" aria-label="速查工具切換">
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="速查工具切換">
         <span class="species-row-label">🧰 速查工具：</span>
         <button class="level-tab active" data-ref-tab="genealogy" type="button">🌳 五大神話人物關係圖（5）</button>
         <button class="level-tab" data-ref-tab="pantheon" type="button">⚡ 神祇職能大表</button>
         <button class="level-tab" data-ref-tab="cosmos" type="button">🌌 宇宙觀與冥界比較</button>
         <button class="level-tab" data-ref-tab="sources" type="button">📜 經典原典年表</button>
+      </div>
+        <div class="toolbar-actions" hidden></div>
       </div>
     </div>
   </nav>
@@ -200,7 +201,7 @@
   <script src="data/reference_db.js?v=20261221-4"></script>
   <script src="data/genealogy_graphs.js?v=20261221-4"></script>
   <script src="visuals.js?v=20261221-4"></script>
-  <script src="site_ux.js?v=20261221-4"></script>
+  <script src="site_ux.js?v=20261221-100"></script>
   <script>
     (() => {
       const db = window.MYTH_REFERENCE_DB || {};
