@@ -19,13 +19,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221-101" />
   <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
-  <link rel="stylesheet" href="home.css?v=20261223-1" />
+  <link rel="stylesheet" href="home.css?v=20261223-3" />
 </head>
 <body class="home-page">
   <nav class="app-toolbar" aria-label="世界神話心智圖首頁工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
         <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="stories.html">📖 神話故事館</a>
           <a class="nav-link-btn" href="myth.html">🗺️ 五大神話主軸</a>
           <a class="nav-link-btn" href="motifs.html">✨ 跨文明母題</a>
           <a class="nav-link-btn" href="epics.html">⚔️ 史詩現場</a>
@@ -39,9 +40,20 @@
 
   <main class="home">
     <header class="home-head">
-      <h1>世界五大神話心智圖</h1>
-      <p>從創世、諸神譜系到史詩終局，一次理清五大文明的神話脈絡。</p>
+      <h1>世界五大神話故事與心智圖</h1>
+      <p>怕外國人名記不住？先花 3 分鐘聽懂一場好故事，再用一張心智圖記住整個神話世界。</p>
     </header>
+
+    <section class="home-stories-block" aria-labelledby="homeStoriesTitle">
+      <div class="home-section-head">
+        <div>
+          <h2 id="homeStoriesTitle">📖 先從故事入坑：希臘神話三部曲</h2>
+          <p class="home-section-sub">每篇只出場 4～5 位核心角色，內文人名隨時可點看提示，徹底告別外國人名臉盲。</p>
+        </div>
+        <a class="home-more-link" href="stories.html">進入神話故事館 →</a>
+      </div>
+      <ol class="home-stories-grid" id="homeStoriesGrid"></ol>
+    </section>
 
     <div class="home-top">
       <section class="home-feature" id="homeFeature" aria-label="今日精選神話卡" aria-live="polite"></section>
@@ -49,7 +61,7 @@
     </div>
 
     <section class="home-block" aria-labelledby="homeGridTitle">
-      <h2 id="homeGridTitle">五大神話體系</h2>
+      <h2 id="homeGridTitle">五大神話體系（心智圖總覽）</h2>
       <ol class="home-grid" id="homeGrid"></ol>
     </section>
 
@@ -63,7 +75,8 @@
     </section>
   </main>
 
-  <script src="home.js?v=20261223-1"></script>
+  <script src="data/stories_grk.js?v=20261223-1"></script>
+  <script src="home.js?v=20261223-2"></script>
   <script src="site_ux.js?v=20261223-1"></script>
 </body>
 </html>

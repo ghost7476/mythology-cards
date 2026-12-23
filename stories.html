@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>神話故事館｜先聽懂故事，再看心智圖</title>
+  <meta name="description" content="專為亞洲讀者設計的白話神話說書館：3 分鐘讀懂一篇經典神話，內建登場角色卡與文內人名即時提示，徹底告別外國人名臉盲，讀完一鍵銜接心智圖與人物關係圖。" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3730A3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261221-101" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
+  <link rel="stylesheet" href="stories.css?v=20261223-3" />
+</head>
+<body class="stories-page">
+  <div class="story-progress-track" aria-hidden="true">
+    <div class="story-progress-bar" id="storyProgressBar"></div>
+  </div>
+
+  <nav class="app-toolbar" aria-label="神話故事館工具列">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn home-link" href="index.html" title="回到世界神話首頁">🏠 首頁</a>
+          <a class="nav-link-btn active-page" href="stories.html">📖 神話故事館</a>
+          <a class="nav-link-btn" href="myth.html">🗺️ 五大神話主軸</a>
+          <a class="nav-link-btn" href="motifs.html">✨ 跨文明母題</a>
+          <a class="nav-link-btn" href="epics.html">⚔️ 史詩現場</a>
+          <a class="nav-link-btn" href="reference.html">📚 關係圖與速查</a>
+          <a class="nav-link-btn" href="https://vicatlas.cc/bible-history-cards/" target="_blank" rel="noopener" title="延伸對照：聖經歷史與跨宗教背景心智圖">📜 聖經對照 ↗</a>
+        </div>
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="神話故事館體系切換">
+          <span class="species-row-label">📖 故事連載：</span>
+          <button class="level-tab active" data-story-sys="GRK" type="button">🏛️ 希臘神話（3 話・試讀中）</button>
+          <button class="level-tab is-soon" data-story-sys="NOR" type="button">❄️ 北歐（籌備中）</button>
+          <button class="level-tab is-soon" data-story-sys="EGY" type="button">🏺 古埃及（籌備中）</button>
+          <button class="level-tab is-soon" data-story-sys="CEL" type="button">🍀 凱爾特（籌備中）</button>
+          <button class="level-tab is-soon" data-story-sys="MES" type="button">🧱 美索不達米亞（籌備中）</button>
+        </div>
+        <div class="toolbar-actions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="stories-shell">
+    <!-- 連載選話列 -->
+    <section class="episode-strip" id="episodeStrip" aria-label="選擇故事話數"></section>
+
+    <!-- 籌備中提示卡（點擊尚未開放的文明時顯示） -->
+    <section class="soon-banner" id="soonBanner" hidden aria-live="polite"></section>
+
+    <!-- 故事閱讀器主體 -->
+    <article class="story-reader" id="storyReader" aria-live="polite"></article>
+  </main>
+
+  <!-- 防臉盲人名點擊浮動卡（桌機氣泡／手機底部抽屜） -->
+  <div class="char-popover-backdrop" id="charBackdrop" hidden></div>
+  <aside class="char-popover" id="charPopover" role="dialog" aria-modal="false" aria-labelledby="charPopName" hidden>
+    <button class="char-pop-close" id="charPopClose" type="button" aria-label="關閉角色小卡">✕</button>
+    <div class="char-pop-head">
+      <span class="char-pop-emoji" id="charPopEmoji" aria-hidden="true"></span>
+      <div>
+        <div class="char-pop-title-row">
+          <strong id="charPopName"></strong>
+          <span class="char-pop-en" id="charPopEn"></span>
+        </div>
+        <span class="char-pop-badge" id="charPopTag"></span>
+      </div>
+    </div>
+    <p class="char-pop-role" id="charPopRole"></p>
+    <div class="char-pop-meta">
+      <div><b>人物關係：</b><span id="charPopRel"></span></div>
+      <div><b>記憶彩蛋：</b><span id="charPopTip"></span></div>
+    </div>
+  </aside>
+
+  <script src="data/stories_grk.js?v=20261223-1"></script>
+  <script src="stories.js?v=20261223-1"></script>
+  <script src="site_ux.js?v=20261223-1"></script>
+</body>
+</html>

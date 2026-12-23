@@ -102,12 +102,51 @@
     else $("homeFeature").hidden = true;
   }
 
+  /* ---- 故事入坑三部曲 ---- */
+  function initStories() {
+    const grid = $("homeStoriesGrid");
+    const stories = window.MYTH_STORIES || [];
+    if (!grid || !stories.length) return;
+    const storyState = readJson("mythology_stories_state_v1");
+    const readIds = Array.isArray(storyState.readIds) ? storyState.readIds : [];
+
+    grid.innerHTML = stories
+      .map((s) => {
+        const isRead = readIds.includes(s.id);
+        return `
+          <li class="home-story-card theme-${esc(s.system)}">
+            <a href="stories.html#${esc(s.id)}">
+              <div class="home-story-top">
+                <span>第 ${s.episode} 話 · ${esc(s.readTime)}</span>
+                ${isRead ? `<span class="home-story-read">✓ 已讀</span>` : `<span>👥 ${(s.castIds || []).length} 位角色</span>`}
+              </div>
+              <h3>${esc(s.title)}</h3>
+              <p class="home-story-hook">${esc(s.hook)}</p>
+              <div class="home-story-foot">
+                <span>${esc(s.popTag || s.sysLabel)}</span>
+                <span class="home-story-cta">${isRead ? "再讀一次 →" : "開始讀 →"}</span>
+              </div>
+            </a>
+          </li>`;
+      })
+      .join("");
+  }
+
   /* ---- 接著看 ／ 第一次逛 ---- */
   async function initNext() {
     const box = $("homeNext");
+    const lastStory = readJson("mythology_stories_state_v1");
     const lastMyth = readJson("mythology_cards_state_myth_v1");
     const lastMotif = readJson("mythology_cards_state_motifs_v1");
+    const stories = window.MYTH_STORIES || [];
     const rows = [];
+
+    if (lastStory.lastId) {
+      const st = stories.find((s) => s.id === lastStory.lastId);
+      if (st) {
+        rows.push([`stories.html#${st.id}`, `第 ${st.episode} 話：${st.title}`, "上次讀到一半的神話故事"]);
+      }
+    }
 
     if (lastMyth.cardId && /^[A-Z]{3}-\d+$/.test(lastMyth.cardId)) {
       const sysId = lastMyth.cardId.slice(0, 3);
@@ -126,14 +165,14 @@
     const isNew = rows.length === 0;
     if (isNew) {
       rows.push(
-        ["myth.html#GRK/GRK-01", "從希臘創世與神王更迭開始", "最熟悉的眾神譜系，內建人物關係圖"],
-        ["motifs.html", "橫向比較跨文明母題", "看看五大文明的創世、洪水、冥界與英雄旅程"],
-        ["epics.html", "直擊 10 場經典史詩現場", "特洛伊木馬、諸神黃昏、吉爾伽美什一次讀"]
+        ["stories.html#ST-GRK-01", "先聽第 1 話：宙斯如何靠一顆石頭翻盤", "3 分鐘白話說書，內建防臉盲角色提示"],
+        ["myth.html#GRK/GRK-01", "看懂故事後，再看心智圖收斂", "把剛剛的人物恩怨與三代神王一次串起來"],
+        ["reference.html", "對照五大神話人物關係圖", "誰生了誰、誰跟誰翻臉，一張圖秒懂"]
       );
     }
 
     box.innerHTML = `
-      <h2 id="homeNextTitle">${isNew ? "第一次逛神話？" : "接著看"}</h2>
+      <h2 id="homeNextTitle">${isNew ? "第一次逛神話？照這 3 步" : "接著看"}</h2>
       <${isNew ? "ol" : "ul"} class="home-steps${isNew ? " is-new" : ""}">
         ${rows.map(([href, title, sub]) => `<li><a href="${href}"><strong>${esc(title)}</strong><span>${esc(sub)}</span></a></li>`).join("")}
       </${isNew ? "ol" : "ul"}>`;
@@ -152,6 +191,7 @@
       </li>`).join("");
   }
 
+  initStories();
   initGrid();
   initNext();
   initFeature();
