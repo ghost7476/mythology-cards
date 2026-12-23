@@ -173,6 +173,13 @@
     `;
     mobileHeaderRow.appendChild(mobileControls);
 
+    const activeNavTab = pageNavGroup.querySelector(".nav-link-btn.active-page");
+    if (activeNavTab && window.innerWidth <= 760) {
+      requestAnimationFrame(() => {
+        activeNavTab.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+      });
+    }
+
     const disclaimerBar = document.querySelector(".med-disclaimer-bar");
     if (disclaimerBar) {
       const DISC_KEY = "mythology_disclaimer_dismissed_v1";

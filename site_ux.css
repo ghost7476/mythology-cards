@@ -741,32 +741,176 @@ html.dark-mode .toolbar-sub-row {
 }
 
 @media (max-width: 760px) {
-  .toolbar-inner.is-two-tier .mobile-nav-shell {
-    display: flex;
-    width: 100%;
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
   }
 
+  .app-toolbar {
+    padding: 7px 10px;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  .app-toolbar .toolbar-inner,
+  .toolbar-inner.is-two-tier,
   .toolbar-inner.is-two-tier .toolbar-row-top.toolbar-nav-row,
+  .toolbar-sub-row {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .toolbar-inner.is-two-tier .mobile-nav-shell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .toolbar-inner.is-two-tier .toolbar-row-top.toolbar-nav-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  /* Single-row horizontal swipeable pill nav on mobile */
+  .page-nav-group.nav-links-group {
+    flex: 1 1 0%;
+    width: 0;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 11px;
+    box-sizing: border-box;
+  }
+
+  .page-nav-group.nav-links-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-nav-group.nav-links-group .nav-link-btn {
+    flex: 0 0 auto;
+    font-size: 12.5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  /* Right-side compact glass capsule for search & tools drawer */
+  .mobile-nav-controls {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .mobile-nav-controls .mobile-pill-btn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    width: 32px;
+    height: 30px;
+    padding: 0;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-nav-controls .mobile-pill-btn.active {
+    background: var(--theme-primary, #0F766E);
+    color: #FFFFFF;
+  }
+
+  .mobile-pill-divider {
+    width: 1px;
+    height: 16px;
+    background: #CBD5E1;
+  }
+
+  html.dark-mode .mobile-nav-controls {
+    background: #172033;
+    border-color: #334155;
+  }
+
+  html.dark-mode .mobile-nav-controls .mobile-pill-btn {
+    color: #CBD5E1;
+  }
+
+  html.dark-mode .mobile-pill-divider {
+    background: #334155;
+  }
+
+  /* Sub-row: single-row swipeable filter + clean collapsible drawer */
   .toolbar-sub-row {
     width: 100%;
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 6px;
   }
 
-  .page-nav-group.nav-links-group {
+  .app-toolbar.toolbar-compact .toolbar-sub-row {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    gap: 0;
+  }
+
+  .toolbar-sub-row .species-filter-row {
     width: 100%;
-    padding: 5px;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 5px;
   }
 
-  .page-nav-group.nav-links-group .nav-link-btn {
+  .toolbar-sub-row .species-filter-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toolbar-sub-row .level-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
     font-size: 12px;
-    padding: 4px 8px;
+    padding: 4px 10px;
+  }
+
+  .toolbar-nav-row > .ux-mini-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #CBD5E1;
+  }
+
+  html.dark-mode .toolbar-nav-row > .ux-mini-group {
+    border-top-color: #334155;
   }
 
   .toolbar-sub-row .toolbar-actions {
     margin-left: 0;
     width: 100%;
+    gap: 6px;
   }
 
   .toolbar-sub-row .search-input {
@@ -776,5 +920,9 @@ html.dark-mode .toolbar-sub-row {
   .app-toolbar:has(.mobile-nav-controls):not(.mobile-tools-open) .toolbar-nav-row > .ux-mini-group,
   .app-toolbar:has(.mobile-nav-controls):not(.mobile-tools-open) .toolbar-sub-row .toolbar-actions {
     display: none !important;
+  }
+
+  .app-toolbar:has(.mobile-nav-controls):not(.mobile-tools-open) .toolbar-sub-row:not(:has(.species-filter-row)) {
+    display: none;
   }
 }
