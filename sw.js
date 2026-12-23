@@ -1,5 +1,5 @@
 // World Mythology Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "mythology-cards-pwa-v20261223-3";
+const CACHE_NAME = "mythology-cards-pwa-v20261223-5";
 
 const CORE_ASSETS = [
   "./",
@@ -22,6 +22,10 @@ const CORE_ASSETS = [
   "./home.js",
   "./stories.js",
   "./data/stories_grk.js",
+  "./data/stories_nor.js",
+  "./data/stories_egy.js",
+  "./data/stories_cel.js",
+  "./data/stories_mes.js",
   "./data/myth_grk.js",
   "./data/myth_nor.js",
   "./data/myth_cel.js",

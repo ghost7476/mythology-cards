@@ -70,6 +70,41 @@
   text-underline-offset: 4px;
 }
 
+.home-story-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.home-story-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--home-line);
+  background: var(--bg-card);
+  color: var(--text-sub);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.home-story-tab:hover {
+  border-color: var(--home-accent);
+  color: var(--home-accent);
+}
+
+.home-story-tab.is-active {
+  background: var(--home-accent);
+  border-color: var(--home-accent);
+  color: #fff;
+}
+
+html.dark-mode .home-story-tab.is-active {
+  color: #0F172A;
+}
+
 .home-stories-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

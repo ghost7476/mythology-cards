@@ -215,7 +215,108 @@
   border-radius: 12px;
   background: var(--note-bg);
   border-left: 4px solid var(--theme-primary);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
+}
+
+/* 語音朗讀控制列 */
+.story-audio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: var(--theme-soft);
+  border: 1px solid var(--theme-border);
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--theme-primary);
+  background: var(--bg-card);
+  color: var(--theme-primary);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.audio-btn:hover {
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.audio-btn.is-primary {
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.audio-btn.is-primary:hover {
+  filter: brightness(1.08);
+}
+
+.audio-btn[hidden] {
+  display: none;
+}
+
+.audio-speed-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--theme-border);
+}
+
+.audio-speed-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--text-sub);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.audio-speed-btn.is-active {
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.audio-status {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+/* 正在朗讀的段落高亮 */
+.story-chapter p.is-speaking,
+.story-chapter h3.is-speaking,
+.story-quote.is-speaking,
+.story-hook.is-speaking {
+  background: var(--theme-soft);
+  box-shadow: -4px 0 0 0 var(--theme-primary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: background 0.2s ease;
 }
 
 /* 防臉盲：本篇登場角色區 */
@@ -629,7 +730,31 @@ html.dark-mode .stories-page {
 html.dark-mode .stories-page .theme-GRK {
   --theme-primary: #93C5FD;
   --theme-soft: rgba(59, 130, 246, 0.2);
-  --theme-border: rgba(147, 197, 253, 0.4);
+  --theme-border: rgba(147, 197, 253, 0.42);
+}
+
+html.dark-mode .stories-page .theme-NOR {
+  --theme-primary: #A5B4FC;
+  --theme-soft: rgba(99, 102, 241, 0.22);
+  --theme-border: rgba(165, 180, 252, 0.42);
+}
+
+html.dark-mode .stories-page .theme-EGY {
+  --theme-primary: #FCD34D;
+  --theme-soft: rgba(245, 158, 11, 0.18);
+  --theme-border: rgba(252, 211, 77, 0.42);
+}
+
+html.dark-mode .stories-page .theme-CEL {
+  --theme-primary: #6EE7B7;
+  --theme-soft: rgba(16, 185, 129, 0.18);
+  --theme-border: rgba(110, 231, 183, 0.42);
+}
+
+html.dark-mode .stories-page .theme-MES {
+  --theme-primary: #FDBA74;
+  --theme-soft: rgba(249, 115, 22, 0.2);
+  --theme-border: rgba(253, 186, 116, 0.42);
 }
 
 html.dark-mode .story-reader,
@@ -642,8 +767,8 @@ html.dark-mode .char-popover {
 }
 
 html.dark-mode .episode-pill.is-active {
-  background: rgba(59, 130, 246, 0.18);
-  border-color: #93C5FD;
+  background: var(--theme-soft);
+  border-color: var(--theme-primary);
 }
 
 html.dark-mode .cast-box {
@@ -657,14 +782,14 @@ html.dark-mode .cast-card {
 }
 
 html.dark-mode .cast-card:hover {
-  border-color: #93C5FD;
+  border-color: var(--theme-primary);
   background: #243247;
 }
 
 html.dark-mode .cast-tag {
-  background: rgba(59, 130, 246, 0.22);
-  color: #BFDBFE;
-  border: 1px solid rgba(147, 197, 253, 0.35);
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+  border: 1px solid var(--theme-border);
 }
 
 html.dark-mode .story-hook,
@@ -676,18 +801,17 @@ html.dark-mode .pager-btn {
 }
 
 html.dark-mode .story-hook {
-  border-left-color: #93C5FD;
+  border-left-color: var(--theme-primary);
 }
 
 html.dark-mode .pager-btn.is-next {
-  background: #818CF8;
-  border-color: #818CF8;
+  background: var(--theme-primary);
+  border-color: var(--theme-primary);
   color: #0F172A;
 }
 
 html.dark-mode .pager-btn.is-next:hover {
-  background: #A5B4FC;
-  border-color: #A5B4FC;
+  filter: brightness(1.08);
   color: #0F172A;
 }
 
@@ -698,28 +822,28 @@ html.dark-mode .char-pop-meta {
 }
 
 html.dark-mode .story-quote {
-  background: rgba(59, 130, 246, 0.14);
-  border-left-color: #93C5FD;
+  background: var(--theme-soft);
+  border-left-color: var(--theme-primary);
   color: #E2E8F0;
 }
 
 html.dark-mode .char-inline {
-  background: rgba(147, 197, 253, 0.18);
-  color: #BFDBFE;
-  border-bottom-color: #93C5FD;
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+  border-bottom-color: var(--theme-primary);
 }
 
 html.dark-mode .char-inline:hover {
-  background: #93C5FD;
+  background: var(--theme-primary);
   color: #0F172A;
 }
 
 html.dark-mode .char-popover {
-  border-color: #93C5FD;
+  border-color: var(--theme-primary);
 }
 
 html.dark-mode .char-pop-emoji {
-  background: rgba(59, 130, 246, 0.2);
+  background: var(--theme-soft);
 }
 
 html.dark-mode .char-pop-close {
@@ -728,33 +852,33 @@ html.dark-mode .char-pop-close {
 }
 
 html.dark-mode .char-pop-close:hover {
-  background: rgba(147, 197, 253, 0.2);
-  color: #93C5FD;
+  background: var(--theme-soft);
+  color: var(--theme-primary);
 }
 
 html.dark-mode .story-outro {
-  background: linear-gradient(135deg, rgba(55, 48, 163, 0.28) 0%, #0F172A 100%);
-  border-color: #475569;
+  background: linear-gradient(135deg, var(--theme-soft) 0%, #0F172A 100%);
+  border-color: var(--theme-border);
 }
 
 html.dark-mode .bridge-btn {
   background: #1E293B;
-  color: #93C5FD;
-  border-color: #93C5FD;
+  color: var(--theme-primary);
+  border-color: var(--theme-primary);
 }
 
 html.dark-mode .bridge-btn:hover {
-  background: rgba(147, 197, 253, 0.16);
+  background: var(--theme-soft);
 }
 
 html.dark-mode .bridge-btn.is-primary {
-  background: #93C5FD;
+  background: var(--theme-primary);
   color: #0F172A;
 }
 
 html.dark-mode .story-badge,
 html.dark-mode .char-pop-badge {
-  background: #93C5FD;
+  background: var(--theme-primary);
   color: #0F172A;
 }
 
@@ -764,13 +888,13 @@ html.dark-mode .ep-read-badge {
 }
 
 html.dark-mode .soon-link {
-  background: rgba(59, 130, 246, 0.2);
-  color: #BFDBFE;
-  border-color: rgba(147, 197, 253, 0.4);
+  background: var(--theme-soft);
+  color: var(--theme-primary);
+  border-color: var(--theme-border);
 }
 
 html.dark-mode .soon-link:hover {
-  background: #93C5FD;
+  background: var(--theme-primary);
   color: #0F172A;
 }
 
@@ -800,7 +924,40 @@ html.dark-mode .cast-hint,
 html.dark-mode .ep-pill-top,
 html.dark-mode .story-outro h2,
 html.dark-mode .takeaway-list li::before {
-  color: #93C5FD;
+  color: var(--theme-primary);
+}
+
+html.dark-mode .story-audio-bar {
+  background: var(--theme-soft);
+  border-color: var(--theme-border);
+}
+
+html.dark-mode .audio-btn {
+  background: #1E293B;
+  color: var(--theme-primary);
+  border-color: var(--theme-primary);
+}
+
+html.dark-mode .story-audio-bar .audio-btn:hover,
+html.dark-mode .story-audio-bar .audio-btn.is-primary,
+html.dark-mode .story-audio-bar .audio-speed-btn.is-active {
+  background: var(--theme-primary);
+  color: #0F172A;
+}
+
+html.dark-mode .story-audio-bar .audio-btn.is-primary:hover {
+  background: var(--theme-primary);
+  color: #0F172A;
+}
+
+html.dark-mode .audio-speed-group {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: var(--theme-border);
+}
+
+html.dark-mode .audio-speed-btn,
+html.dark-mode .audio-status {
+  color: #CBD5E1;
 }
 
 /* 手機版調整 */

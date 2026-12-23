@@ -102,34 +102,59 @@
     else $("homeFeature").hidden = true;
   }
 
-  /* ---- 故事入坑三部曲 ---- */
+  /* ---- 故事入坑五大文明三部曲 ---- */
   function initStories() {
     const grid = $("homeStoriesGrid");
+    const tabsWrap = $("homeStoryTabs");
     const stories = window.MYTH_STORIES || [];
     if (!grid || !stories.length) return;
     const storyState = readJson("mythology_stories_state_v1");
     const readIds = Array.isArray(storyState.readIds) ? storyState.readIds : [];
 
-    grid.innerHTML = stories
-      .map((s) => {
-        const isRead = readIds.includes(s.id);
-        return `
-          <li class="home-story-card theme-${esc(s.system)}">
-            <a href="stories.html#${esc(s.id)}">
-              <div class="home-story-top">
-                <span>第 ${s.episode} 話 · ${esc(s.readTime)}</span>
-                ${isRead ? `<span class="home-story-read">✓ 已讀</span>` : `<span>👥 ${(s.castIds || []).length} 位角色</span>`}
-              </div>
-              <h3>${esc(s.title)}</h3>
-              <p class="home-story-hook">${esc(s.hook)}</p>
-              <div class="home-story-foot">
-                <span>${esc(s.popTag || s.sysLabel)}</span>
-                <span class="home-story-cta">${isRead ? "再讀一次 →" : "開始讀 →"}</span>
-              </div>
-            </a>
-          </li>`;
-      })
-      .join("");
+    // 預設顯示上次閱讀的文明，沒有記錄就從希臘開始
+    let activeSys = "GRK";
+    if (storyState.lastId) {
+      const last = stories.find((s) => s.id === storyState.lastId);
+      if (last) activeSys = last.system;
+    }
+
+    function renderGrid(sysId) {
+      activeSys = sysId;
+      if (tabsWrap) {
+        tabsWrap.querySelectorAll("[data-home-sys]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.homeSys === activeSys);
+        });
+      }
+      const list = stories.filter((s) => s.system === activeSys);
+      grid.innerHTML = list
+        .map((s) => {
+          const isRead = readIds.includes(s.id);
+          return `
+            <li class="home-story-card theme-${esc(s.system)}">
+              <a href="stories.html#${esc(s.id)}">
+                <div class="home-story-top">
+                  <span>第 ${s.episode} 話 · ${esc(s.readTime)}</span>
+                  ${isRead ? `<span class="home-story-read">✓ 已讀</span>` : `<span>👥 ${(s.castIds || []).length} 位角色</span>`}
+                </div>
+                <h3>${esc(s.title)}</h3>
+                <p class="home-story-hook">${esc(s.hook)}</p>
+                <div class="home-story-foot">
+                  <span>${esc(s.popTag || s.sysLabel)}</span>
+                  <span class="home-story-cta">${isRead ? "再讀一次 →" : "開始讀 →"}</span>
+                </div>
+              </a>
+            </li>`;
+        })
+        .join("");
+    }
+
+    if (tabsWrap) {
+      tabsWrap.querySelectorAll("[data-home-sys]").forEach((btn) => {
+        btn.addEventListener("click", () => renderGrid(btn.dataset.homeSys));
+      });
+    }
+
+    renderGrid(activeSys);
   }
 
   /* ---- 接著看 ／ 第一次逛 ---- */

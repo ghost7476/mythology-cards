@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221-101" />
   <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
-  <link rel="stylesheet" href="home.css?v=20261223-3" />
+  <link rel="stylesheet" href="home.css?v=20261223-4" />
 </head>
 <body class="home-page">
   <nav class="app-toolbar" aria-label="世界神話心智圖首頁工具列">
@@ -47,10 +47,17 @@
     <section class="home-stories-block" aria-labelledby="homeStoriesTitle">
       <div class="home-section-head">
         <div>
-          <h2 id="homeStoriesTitle">📖 先從故事入坑：希臘神話三部曲</h2>
-          <p class="home-section-sub">每篇只出場 4～5 位核心角色，內文人名隨時可點看提示，徹底告別外國人名臉盲。</p>
+          <h2 id="homeStoriesTitle">📖 先從故事入坑：五大文明 15 話連載</h2>
+          <p class="home-section-sub">每篇只聚焦 3～6 位核心角色，內文人名隨時可點看提示，徹底告別外國人名臉盲。</p>
         </div>
-        <a class="home-more-link" href="stories.html">進入神話故事館 →</a>
+        <a class="home-more-link" href="stories.html">進入完整故事館 →</a>
+      </div>
+      <div class="home-story-tabs" id="homeStoryTabs" role="tablist" aria-label="切換首頁故事體系">
+        <button class="home-story-tab is-active" data-home-sys="GRK" type="button">🏛️ 希臘（3）</button>
+        <button class="home-story-tab" data-home-sys="NOR" type="button">❄️ 北歐（3）</button>
+        <button class="home-story-tab" data-home-sys="EGY" type="button">🏺 古埃及（3）</button>
+        <button class="home-story-tab" data-home-sys="CEL" type="button">🍀 凱爾特（3）</button>
+        <button class="home-story-tab" data-home-sys="MES" type="button">🧱 美索不達米亞（3）</button>
       </div>
       <ol class="home-stories-grid" id="homeStoriesGrid"></ol>
     </section>
@@ -75,8 +82,12 @@
     </section>
   </main>
 
-  <script src="data/stories_grk.js?v=20261223-1"></script>
-  <script src="home.js?v=20261223-2"></script>
+  <script src="data/stories_grk.js?v=20261223-4"></script>
+  <script src="data/stories_nor.js?v=20261223-4"></script>
+  <script src="data/stories_egy.js?v=20261223-4"></script>
+  <script src="data/stories_cel.js?v=20261223-4"></script>
+  <script src="data/stories_mes.js?v=20261223-4"></script>
+  <script src="home.js?v=20261223-4"></script>
   <script src="site_ux.js?v=20261223-1"></script>
 </body>
 </html>
