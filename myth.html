@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五大神話主軸｜世界五大神話體系心智圖</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3730A3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261221-101" />
+  <link rel="stylesheet" href="visuals.css?v=20261221-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="世界神話心智圖工具列">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn home-link" href="index.html" title="回到世界神話心智圖首頁">🏠 首頁</a>
+          <a class="nav-link-btn active-page" href="myth.html">🗺️ 五大神話主軸</a>
+          <a class="nav-link-btn" href="motifs.html">✨ 跨文明母題</a>
+          <a class="nav-link-btn" href="epics.html">⚔️ 史詩現場</a>
+          <a class="nav-link-btn" href="reference.html">📚 關係圖與速查</a>
+          <a class="nav-link-btn" href="https://vicatlas.cc/bible-history-cards/" target="_blank" rel="noopener" title="延伸對照：聖經歷史與跨宗教背景心智圖">📜 聖經對照 ↗</a>
+        </div>
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="神話體系篩選">
+        <span class="species-row-label">⚡ 神話體系：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部</button>
+        <button class="level-tab" data-level="GRK" type="button">🏛️ 希臘與羅馬</button>
+        <button class="level-tab" data-level="NOR" type="button">❄️ 北歐神話</button>
+        <button class="level-tab" data-level="CEL" type="button">🍀 凱爾特神話</button>
+        <button class="level-tab" data-level="EGY" type="button">🏺 古埃及神話</button>
+        <button class="level-tab" data-level="MES" type="button">🧱 美索不達米亞／亞伯拉罕</button>
+      </div>
+        <div class="toolbar-actions">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋神話體系、神祇、英雄、母題或流行文化（如：宙斯、諸神黃昏、庫胡林、秤心、提亞馬特）..." aria-label="搜尋神話心智圖卡" />
+          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
+          <div class="export-group">
+            <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出</button>
+            <div id="exportMenu" class="export-menu" role="menu">
+              <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟自測遮罩：將匯出空白記憶卡</div>
+              <button class="export-menu-item" data-export-mode="current" type="button">
+                <span>🖼️ 只匯出目前視圖</span>
+                <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="full" type="button">
+                <span>📚 匯出完整圖卡</span>
+                <span class="export-menu-sub">展開心智圖＋SVG 圖表＋原典與流行文化長圖</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-card" type="button">
+                <span>🃏 匯出本卡 Anki (.tsv)</span>
+                <span class="export-menu-sub">單卡核心脈絡匯入 Anki 牌組</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-level" type="button">
+                <span>🗂 匯出本體系 Anki (.tsv)</span>
+                <span class="export-menu-sub">匯出目前篩選神話體系全部卡片</span>
+              </button>
+            </div>
+          </div>
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>⚡ <strong>全套 35 張五大神話主軸＋五大 SVG 人物關係圖已上線：</strong>每張神話卡內皆可一鍵切換<strong>「🌳 人物關係圖」</strong>看懂誰生了誰與陣營衝突，並搭配 22 張 SVG 圖表、16 張跨文明母題與 10 場經典史詩現場！</span>
+  </div>
+
+  <div class="card-nav-strip">
+    <button id="prevBtn" class="nav-btn" type="button">← 上一張</button>
+    <select id="cardSelect" class="nav-select" aria-label="選擇神話心智圖卡"></select>
+    <button id="nextBtn" class="nav-btn" type="button">下一張 →</button>
+  </div>
+
+  <main class="stage" id="cardStage"></main>
+
+  <script>window.APP_MODE = "myth";</script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="data/myth_grk.js?v=20261221-2"></script>
+  <script src="data/myth_nor.js?v=20261221-2"></script>
+  <script src="data/myth_cel.js?v=20261221-2"></script>
+  <script src="data/myth_egy.js?v=20261221-2"></script>
+  <script src="data/myth_mes.js?v=20261221-2"></script>
+  <script src="data/myth_cards.js?v=20261221-2"></script>
+  <script src="data/visuals_overlay.js?v=20261221-4"></script>
+  <script src="data/lore_overlay.js?v=20261221-4"></script>
+  <script src="data/genealogy_graphs.js?v=20261221-4"></script>
+  <script src="visuals.js?v=20261221-4"></script>
+  <script src="app.js?v=20261221-4"></script>
+  <script src="site_ux.js?v=20261223-1"></script>
+</body>
+</html>

@@ -339,7 +339,7 @@
         badge: `${SYSTEM_BADGES[c.level] || c.level} · ${c.id}`,
         title: c.title,
         sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
-        url: `index.html#${c.level}/${c.id}`,
+        url: `myth.html#${c.level}/${c.id}`,
         haystack: `${c.id} ${c.level} ${c.eraRange || ""} ${c.title} ${c.core} ${c.memory || ""} ${(c.keywords || []).join(" ")} ${loreText}`.toLowerCase()
       });
     });

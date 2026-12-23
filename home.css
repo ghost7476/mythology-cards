@@ -1,0 +1,369 @@
+/* 首頁（index.html） */
+.home {
+  --home-line: #DDD6C7;
+  --home-accent: #3730A3;
+  --home-accent-hover: #312E81;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+}
+
+.home h2 {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 3px solid var(--home-accent);
+  outline-offset: 2px;
+}
+
+.home-head {
+  margin-bottom: 22px;
+}
+
+.home-head h1 {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.home-head p {
+  margin-top: 6px;
+  font-size: 15.5px;
+  color: var(--text-sub);
+}
+
+.home-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* 今日精選 */
+.home-feature {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border-left: 5px solid var(--theme-primary);
+}
+
+.home-feature[hidden] {
+  display: none;
+}
+
+.home-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.home-meta b {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.home-feature h2 {
+  margin-top: 12px;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.home-feature-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--theme-primary);
+}
+
+.home-feature-core {
+  margin: 12px 0 20px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--home-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.home-btn:hover {
+  border-color: var(--home-accent);
+  color: var(--home-accent);
+}
+
+.home-btn.is-main {
+  background: var(--home-accent);
+  border-color: var(--home-accent);
+  color: #fff;
+}
+
+.home-btn.is-main:hover {
+  background: var(--home-accent-hover);
+  border-color: var(--home-accent-hover);
+  color: #fff;
+}
+
+/* 接著看 ／ 新手路線 */
+.home-steps {
+  margin-top: 6px;
+  list-style: none;
+  counter-reset: step;
+}
+
+.home-steps li {
+  border-bottom: 1px solid var(--home-line);
+}
+
+.home-steps li:last-child {
+  border-bottom: 0;
+}
+
+.home-steps a {
+  display: block;
+  padding: 14px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-steps.is-new a {
+  position: relative;
+  padding-left: 40px;
+}
+
+.home-steps.is-new a::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--home-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 26px;
+  text-align: center;
+}
+
+.home-steps strong {
+  display: block;
+  font-size: 16px;
+}
+
+.home-steps span {
+  font-size: 13.5px;
+  color: var(--text-sub);
+}
+
+.home-steps a:hover strong {
+  color: var(--home-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 五大神話網格 */
+.home-block {
+  margin-top: 40px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.home-grid li a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: inherit;
+  text-decoration: none;
+  border-top: 3px solid var(--theme-primary);
+  transition: transform 0.15s ease;
+}
+
+.home-grid li a:hover {
+  transform: translateY(-2px);
+}
+
+.home-grid-icon {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.home-grid h3 {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--theme-primary);
+}
+
+.home-grid-hint {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+
+.home-grid-count {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--theme-primary);
+}
+
+/* 其他單元 */
+.home-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  margin-top: 6px;
+  list-style: none;
+}
+
+.home-tools a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--home-line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-tools b {
+  flex: none;
+  width: 44px;
+  font-size: 28px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.home-tools span {
+  font-size: 13.5px;
+  color: var(--text-sub);
+}
+
+.home-tools strong {
+  display: block;
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.home-tools a:hover strong {
+  color: var(--home-accent);
+}
+
+/* 深色模式 */
+html.dark-mode .home {
+  --home-line: #334155;
+  --home-accent: #A5B4FC;
+  --home-accent-hover: #C7D2FE;
+  --bg-card: #1E293B;
+  --text-main: #F1F5F9;
+  --text-sub: #A9B6C8;
+  color: var(--text-main);
+}
+
+html.dark-mode .home .theme-GRK { --theme-primary: #93C5FD; }
+html.dark-mode .home .theme-NOR { --theme-primary: #A5B4FC; }
+html.dark-mode .home .theme-CEL { --theme-primary: #6EE7B7; }
+html.dark-mode .home .theme-EGY { --theme-primary: #FCD34D; }
+html.dark-mode .home .theme-MES { --theme-primary: #FDBA74; }
+
+html.dark-mode .home-meta b,
+html.dark-mode .home-btn.is-main,
+html.dark-mode .home-steps.is-new a::before {
+  color: #0F172A;
+}
+
+/* 平板與手機 */
+@media (max-width: 960px) {
+  .home-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home {
+    padding-top: 18px;
+  }
+
+  .home-head h1 {
+    font-size: 26px;
+  }
+
+  .home-feature {
+    padding: 18px 20px;
+  }
+
+  .home-feature h2 {
+    font-size: 22px;
+  }
+
+  .home-actions .home-btn {
+    flex: 1;
+  }
+
+  .home-block {
+    margin-top: 32px;
+  }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
