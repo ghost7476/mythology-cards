@@ -42,7 +42,7 @@
 }
 
 .ux-kbd {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   padding: 1px 5px;
   border-radius: 4px;
@@ -925,4 +925,274 @@ html.dark-mode .toolbar-sub-row {
   .app-toolbar:has(.mobile-nav-controls):not(.mobile-tools-open) .toolbar-sub-row:not(:has(.species-filter-row)) {
     display: none;
   }
+}
+
+/* ===========================
+   UI/UX Pro Max Enhancement Layer (v20261229-ux1)
+   - Skip link & sr-only utilities
+   - High-contrast focus-visible ring & scroll-padding-top
+   - Touch optimization (tap delay + safe-area insets)
+   - Reduced motion support
+   - Modal overscroll containment
+   =========================== */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #3730A3;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  transform: translateY(-160%);
+  transition: transform 0.16s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+html {
+  scroll-padding-top: 96px;
+}
+
+main[id],
+section[id],
+article[id] {
+  scroll-margin-top: 96px;
+}
+
+body {
+  min-height: 100dvh;
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+.app-toolbar {
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+
+button,
+a,
+select,
+input,
+summary,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid #3730A3;
+  outline-offset: 2px;
+}
+
+html.dark-mode button:focus-visible,
+html.dark-mode a:focus-visible,
+html.dark-mode select:focus-visible,
+html.dark-mode input:focus-visible,
+html.dark-mode textarea:focus-visible,
+html.dark-mode summary:focus-visible,
+html.dark-mode [tabindex]:focus-visible {
+  outline-color: #A5B4FC;
+}
+
+.cmdk-input:focus-visible {
+  outline: 2px solid #3730A3;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+html.dark-mode .cmdk-input:focus-visible {
+  outline-color: #A5B4FC;
+}
+
+.cmdk-list,
+.cmdk-dialog,
+.cmdk-modal,
+.export-menu {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Command Palette Class Alignment Fix */
+.cmdk-dialog {
+  width: 100%;
+  max-width: 640px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 78vh;
+  max-height: 78dvh;
+}
+
+html.dark-mode .cmdk-dialog {
+  background: #0F172A;
+  color: #F8FAFC;
+  border-color: #334155;
+}
+
+.cmdk-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cmdk-close:hover {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+html.dark-mode .cmdk-close {
+  background: #1E293B;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+.cmdk-filter {
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.cmdk-filter:hover {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+.cmdk-filter.active {
+  background: #3730A3;
+  border-color: #3730A3;
+  color: #FFFFFF;
+}
+
+html.dark-mode .cmdk-filter {
+  background: #1E293B;
+  border-color: #334155;
+  color: #CBD5E1;
+}
+
+html.dark-mode .cmdk-filter.active {
+  background: #3730A3;
+  border-color: #3730A3;
+  color: #FFFFFF;
+}
+
+.cmdk-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.cmdk-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.cmdk-badge {
+  background: #3730A3;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.cmdk-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+  min-width: 0;
+  flex: 1;
+}
+
+html.dark-mode .cmdk-title {
+  color: #F8FAFC;
+}
+
+.cmdk-sub {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+html.dark-mode .cmdk-sub {
+  color: #CBD5E1;
+}
+
+.cmdk-empty {
+  color: #475569;
+}
+
+html.dark-mode .cmdk-empty {
+  color: #CBD5E1;
 }

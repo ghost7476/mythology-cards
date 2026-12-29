@@ -42,12 +42,12 @@
     const group = document.createElement("div");
     group.className = "ux-mini-group";
     group.innerHTML = `
-      <button id="uxSearchBtn" class="ux-icon-btn" type="button" title="全站搜尋（五大神話・神祇・原典）">
+      <button id="uxSearchBtn" class="ux-icon-btn" type="button" aria-label="開啟全站搜尋 (Ctrl+K)" aria-haspopup="dialog" title="全站搜尋（五大神話・神祇・原典）">
         🔍 <span class="ux-kbd">Ctrl K</span>
       </button>
-      <button id="uxFontBtn" class="ux-icon-btn" type="button" title="切換標準／大字體">${isLargeFont ? "A-" : "A+"}</button>
-      <button id="uxDarkBtn" class="ux-icon-btn" type="button" title="切換深色／淺色護眼模式">${isDark ? "☀️" : "🌙"}</button>
-      <button id="uxInstallBtn" class="ux-icon-btn ux-install-btn" type="button" ${isStandalone ? "hidden" : ""} title="安裝為離線 App">📲 安裝</button>
+      <button id="uxFontBtn" class="ux-icon-btn" type="button" aria-label="切換標準／大字體" aria-pressed="${isLargeFont ? "true" : "false"}" title="切換標準／大字體">${isLargeFont ? "A-" : "A+"}</button>
+      <button id="uxDarkBtn" class="ux-icon-btn" type="button" aria-label="切換深色／淺色護眼模式" aria-pressed="${isDark ? "true" : "false"}" title="切換深色／淺色護眼模式">${isDark ? "☀️" : "🌙"}</button>
+      <button id="uxInstallBtn" class="ux-icon-btn ux-install-btn" type="button" aria-label="安裝為離線 App" ${isStandalone ? "hidden" : ""} title="安裝為離線 App">📲 安裝</button>
     `;
     toolbarActions.appendChild(group);
 
@@ -90,6 +90,7 @@
       isDark = !isDark;
       document.documentElement.classList.toggle("dark-mode", isDark);
       darkBtn.textContent = isDark ? "☀️" : "🌙";
+      darkBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
       try {
         localStorage.setItem(DARK_KEY, isDark ? "1" : "0");
       } catch {}
@@ -100,6 +101,7 @@
       isLargeFont = !isLargeFont;
       document.documentElement.classList.toggle("font-scale-lg", isLargeFont);
       fontBtn.textContent = isLargeFont ? "A-" : "A+";
+      fontBtn.setAttribute("aria-pressed", isLargeFont ? "true" : "false");
       try {
         localStorage.setItem(FONT_KEY, isLargeFont ? "lg" : "md");
       } catch {}
@@ -374,6 +376,7 @@
   }
 
   let backdropEl = null;
+  let lastFocusedEl = null;
   let inputEl = null;
   let listEl = null;
 
@@ -384,8 +387,8 @@
     backdropEl.innerHTML = `
       <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="全站神話搜尋">
         <div class="cmdk-head">
-          <input id="cmdkInput" class="cmdk-input" type="search" placeholder="搜尋五大神話、跨文明母題、神祇、詞源或流行文化（如：宙斯、大洪水、蓋亞斯、詭計之神、屠龍）..." />
-          <button id="cmdkClose" class="cmdk-close" type="button">Esc</button>
+          <input id="cmdkInput" class="cmdk-input" type="search" aria-label="全站搜尋關鍵字" placeholder="搜尋五大神話、跨文明母題、神祇、詞源或流行文化（如：宙斯、大洪水、蓋亞斯、詭計之神、屠龍）..." />
+          <button id="cmdkClose" class="cmdk-close" type="button" aria-label="關閉全站搜尋">Esc</button>
         </div>
         <div class="cmdk-filters">
           <button class="cmdk-filter active" data-filter="ALL" type="button">全部</button>
@@ -397,7 +400,7 @@
           <button class="cmdk-filter" data-filter="MOTIFS" type="button">✨ 跨文明母題</button>
           <button class="cmdk-filter" data-filter="EPICS" type="button">⚔️ 史詩現場</button>
         </div>
-        <div id="cmdkList" class="cmdk-list"></div>
+        <div id="cmdkList" class="cmdk-list" role="status" aria-live="polite"></div>
       </div>
     `;
     document.body.appendChild(backdropEl);
@@ -432,7 +435,7 @@
         e.preventDefault();
         activeIdx = (activeIdx - 1 + items.length) % items.length;
         updateActive(items);
-      } else if (e.key === "Enter" && items[activeIdx]) {
+      } else if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229 && items[activeIdx]) {
         e.preventDefault();
         window.location.href = items[activeIdx].dataset.url;
         closeCmdk();
@@ -447,6 +450,10 @@
     });
   }
 
+  function escapeHtml(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
   function renderResults() {
     const q = (inputEl.value || "").trim().toLowerCase();
     const matched = searchItems
@@ -454,7 +461,7 @@
       .slice(0, 30);
 
     if (!matched.length) {
-      listEl.innerHTML = `<div class="cmdk-empty">找不到符合「${q}」的神話卡片</div>`;
+      listEl.innerHTML = `<div class="cmdk-empty">找不到符合「${escapeHtml(q)}」的神話卡片</div>`;
       return;
     }
 
@@ -474,6 +481,8 @@
   }
 
   async function openCmdk() {
+    
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     ensureModal();
     backdropEl.classList.add("open");
     inputEl.value = "";
@@ -486,6 +495,7 @@
 
   function closeCmdk() {
     if (backdropEl) backdropEl.classList.remove("open");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") { try { lastFocusedEl.focus(); } catch {} lastFocusedEl = null; }
   }
 
   document.addEventListener("keydown", (e) => {
@@ -495,5 +505,28 @@
     } else if (e.key === "Escape" && backdropEl && backdropEl.classList.contains("open")) {
       closeCmdk();
     }
+  });
+
+  // UI/UX Pro Max a11y helpers: focus trap & active tab sync
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !backdropEl || !backdropEl.classList.contains("open")) return;
+    const dlg = backdropEl.querySelector(".cmdk-dialog");
+    if (!dlg) return;
+    const focusable = [...dlg.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    const tab = e.target.closest?.('.level-tab[role="tab"], [role="tablist"] .level-tab');
+    if (!tab) return;
+    const list = tab.closest('[role="tablist"]');
+    if (!list) return;
+    setTimeout(() => {
+      list.querySelectorAll(".level-tab").forEach((b) => {
+        b.setAttribute("aria-selected", b.classList.contains("active") ? "true" : "false");
+      });
+    }, 0);
   });
 })();

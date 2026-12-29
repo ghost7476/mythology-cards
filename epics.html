@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="visuals.css?v=20261221-4" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="visuals.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261229-ux1" />
   <style>
     .scene-shell { max-width: 980px; margin: 18px auto 56px; padding: 0 16px; display: grid; gap: 18px; }
     .scene-card { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 24px 26px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
@@ -59,6 +59,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#sceneStage">跳至主要內容</a>
   <nav class="app-toolbar" aria-label="經典史詩現場工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
@@ -94,11 +95,12 @@
     <span>💡 <strong>使用方式：</strong>點擊每段史詩右側的 <strong>「！」驚嘆號</strong>，即可展開該轉折背後的神話母題與文化解析，並一鍵直達對應心智圖卡與 SVG 視覺圖表！</span>
   </div>
 
-  <main class="scene-shell" id="sceneStage"></main>
+  <main class="scene-shell" id="sceneStage">
+    <h1 class="sr-only">經典神話史詩現場</h1></main>
 
   <script src="data/visuals_overlay.js?v=20261221-4"></script>
   <script src="data/epic_scenes.js?v=20261221-4"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="site_ux.js?v=20261229-ux1"></script>
   <script>
     (() => {
       const scenes = window.MYTH_EPIC_SCENES || [];

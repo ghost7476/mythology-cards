@@ -103,6 +103,7 @@ body {
   color: var(--text-main);
   line-height: 1.5;
   min-height: 100vh;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -512,7 +513,7 @@ body {
   display: inline-block;
   background: var(--theme-primary);
   color: #FFF;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 999px;
@@ -683,7 +684,7 @@ body {
 
 .pos-tag {
   display: inline-block;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   color: var(--theme-primary);
   background: var(--theme-soft);

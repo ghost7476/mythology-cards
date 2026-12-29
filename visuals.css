@@ -61,7 +61,7 @@
 }
 
 .slot-block-role {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   opacity: 0.85;
   margin-top: 2px;
@@ -170,7 +170,7 @@
 }
 
 .card-view-badge {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   padding: 1px 6px;
   border-radius: 999px;
@@ -904,7 +904,7 @@
 }
 
 .accent-role-pill {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   padding: 1px 7px;
   border-radius: 999px;
@@ -930,7 +930,7 @@
 }
 
 .pitch-type-pill {
-  font-size: 10.8px;
+  font-size: 11px;
   font-weight: 800;
   padding: 1px 7px;
   border-radius: 999px;
