@@ -1,5 +1,7 @@
 # 世界五大神話體系心智圖（World Mythology Mindmap Cards）
 
+> 🤖 **製作聲明**：本專案由 AI 協助製作。
+
 本專案採用「**純靜態 HTML / CSS / JS ＋ 內聯 SVG 視覺化元件 ＋ 離線 PWA**」的**心智圖學習網站架構（Mindmap Learning Framework）**，系統化整理西方與古代近東五大核心神話體系，並透過跨文明視覺化元件對照創世、神譜、英雄、冥界與末世觀。
 
 - **線上預覽（GitHub Pages）**：`https://vicatlas.cc/mythology-cards/`
